@@ -18,7 +18,7 @@
     <meta name="theme-color" content="#F4F1EA">
 </head>
 
-<body>
+<body id="inceput">
     <header>
         <hgroup>
             <h1>BookNest - Librarie online</h1>
@@ -50,17 +50,19 @@
             </p>
 
            <figure>
-               <picture>
-                  <source media="(max-width: 600px)"
-                    srcset="resurse/images/carte-mobil.jpg">
+                <a href="resurse/images/carte-desktop.jpg">
+                    <picture>
+                        <source media="(max-width: 600px)"
+                                srcset="resurse/images/carte-mobil.jpg">
 
-                <source media="(max-width: 1024px)"
-                    srcset="resurse/images/carte-tableta.jpg">
+                        <source media="(max-width: 1024px)"
+                                srcset="resurse/images/carte-tableta.jpg">
 
-                <img src="resurse/images/carte-desktop.jpg"
-                    alt="Carti colorate si o carte deschisa"
-                    title="Cartile BookNest">
-                </picture>
+                        <img src="resurse/images/carte-desktop.jpg"
+                            alt="Carti colorate si o carte deschisa"
+                            title="Cartile BookNest">
+                    </picture>
+                </a>
 
                 <figcaption>
                     Descopera colectia de carti BookNest.
@@ -107,10 +109,34 @@
                 </li>
              </ul>
         </section>
+        <section id="linkuri-utile">
+            <h2>Linkuri utile</h2>
+
+            <p>
+                Poti descoperi mai multe carti pe
+                <a href="https://carturesti.ro/"
+                target="_blank"
+                rel="noopener noreferrer">
+                    Carturesti
+                </a>.
+            </p>
+            <p>
+                Mai multe informatii despre istoria cartilor:
+                <a href="https://en.wikipedia.org/wiki/Book#History">
+                    https://en.wikipedia.org/wiki/Book<wbr>#History
+                </a>
+            </p>
+            <p>
+                <a href="resurse/images/carte-desktop.jpg"
+                download="BookNest-coperta.jpg">
+                    Descarca imaginea BookNest
+                </a>
+            </p>
+        </section>
     </main>
 
     <footer>
-
+        <a href="#inceput">Inapoi la inceputul paginii</a>
     </footer>
 </body>
 
