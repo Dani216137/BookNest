@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Vasile Daniel">
     <meta name="keywords" content="BookNest, librarie online, carti, beletristica, carti pentru copii, carti educationale">
     <meta name="description" content="BookNest este o librarie online unde poti descoperi carti din mai multe categorii si poti afla informatii despre fiecare titlu.">
@@ -21,7 +22,7 @@
     <link rel="stylesheet" href="resurse/css/paleta.css">
 </head>
 
-<body id="inceput">
+<body id="inceput" >
     <header>
         <hgroup>
             <h1>BookNest - Librarie online</h1>
@@ -44,7 +45,7 @@
         </nav>
     </header>
     <main>
-        <section id="prezentare">
+        <section id="prezentare" class="zona1">
            <h2>Descopera lumea cartilor</h2>
 
             <p>
@@ -72,6 +73,93 @@
                 </figcaption>
             </figure>
 
+        </section>
+
+        <section id="carti-recomandate" class="zona2">
+            <h2>Carti recomandate</h2>
+
+            <table>
+                <caption>O selectie de carti recomandate de BookNest</caption>
+
+                <thead>
+                    <tr>
+                        <th>Carte</th>
+                        <th>Autor</th>
+                        <th>Categorie</th>
+                        <th>Numar pagini</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Enigma Otiliei</td>
+                        <td>George Calinescu</td>
+                        <td>Beletristica</td>
+                        <td>320</td>
+                    </tr>
+
+                    <tr>
+                        <td>Baltagul</td>
+                        <td>Mihail Sadoveanu</td>
+                        <td>Beletristica</td>
+                        <td>192</td>
+                    </tr>
+
+                    <tr>
+                        <td>Micul Print</td>
+                        <td>Antoine de Saint-Exupery</td>
+                        <td>Carti pentru copii</td>
+                        <td>112</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sapiens</td>
+                        <td>Yuval Noah Harari</td>
+                        <td>Non-fictiune</td>
+                        <td>496</td>
+                    </tr>
+
+                    <tr>
+                        <td>Matematica pentru toti</td>
+                        <td>Autor demonstrativ</td>
+                        <td>Carti educationale</td>
+                        <td>180</td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Total carti prezentate</td>
+                        <td>5</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+        <section id="calendar-evenimente" class="zona3">
+            <h2>Calendar de evenimente</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+
+        <section id="anunturi" class="zona4">
+            <h2>Anunturi</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+
+        <section id="utilizatori-online" class="zona5">
+            <h2>Utilizatori online</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+
+        <section id="date-utilizator" class="zona6">
+            <h2>Date despre utilizator si statistici</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+
+        <section id="informatii-server" class="zona7">
+            <h2>Date despre site si server</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+        <div class="zona8">
            <section id="categorii">
             <h3>Categorii de carti</h3>
             <dl>
@@ -92,7 +180,6 @@
                 <abbr title="International Standard Book Number">ISBN</abbr>.
             </p>
            </section>
-        </section>
         <section id="evenimente">
             <h2>Evenimente BookNest</h2>
 
@@ -168,66 +255,6 @@
             </iframe>
 
         </section>
-        <section id="carti-recomandate">
-            <h2>Carti recomandate</h2>
-
-            <table>
-                <caption>O selectie de carti recomandate de BookNest</caption>
-
-                <thead>
-                    <tr>
-                        <th>Carte</th>
-                        <th>Autor</th>
-                        <th>Categorie</th>
-                        <th>Numar pagini</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>Enigma Otiliei</td>
-                        <td>George Calinescu</td>
-                        <td>Beletristica</td>
-                        <td>320</td>
-                    </tr>
-
-                    <tr>
-                        <td>Baltagul</td>
-                        <td>Mihail Sadoveanu</td>
-                        <td>Beletristica</td>
-                        <td>192</td>
-                    </tr>
-
-                    <tr>
-                        <td>Micul Print</td>
-                        <td>Antoine de Saint-Exupery</td>
-                        <td>Carti pentru copii</td>
-                        <td>112</td>
-                    </tr>
-
-                    <tr>
-                        <td>Sapiens</td>
-                        <td>Yuval Noah Harari</td>
-                        <td>Non-fictiune</td>
-                        <td>496</td>
-                    </tr>
-
-                    <tr>
-                        <td>Matematica pentru toti</td>
-                        <td>Autor demonstrativ</td>
-                        <td>Carti educationale</td>
-                        <td>180</td>
-                    </tr>
-                </tbody>
-
-                <tfoot>
-                    <tr>
-                        <td colspan="3">Total carti prezentate</td>
-                        <td>5</td>
-                    </tr>
-                </tfoot>
-            </table>
-        </section>
         <section id="intrebari-frecvente">
             <h2>Intrebari frecvente</h2>
 
@@ -267,6 +294,7 @@
                 </meter>
             </p>
         </section>
+        </div>
     </main>
 
     <footer>

@@ -7,8 +7,141 @@ body {
 
     background-color: var(--culoare-fundal);
     color: var(--culoare-text);
+    font-size: 1rem;
+}
+
+html {
+    font-size: 16px;
+    transition: font-size 300ms ease;
 }
 
 h1 {
     color: var(--culoare-principala);
+    font-size: 2rem;
+}
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0,1fr));
+    grid-template-areas:
+        "zona1 zona1 zona1 zona1 zona1 zona1 zona1 zona1 zona1 zona1 zona1 zona1"
+        "zona2 zona2 zona2 zona2 zona2 zona2 zona8 zona8 zona8 zona8 zona8 zona8"
+        "zona5 zona5 zona5 zona6 zona6 zona6 zona8 zona8 zona8 zona8 zona8 zona8"
+        "zona4 zona4 zona4 zona4 zona3 zona3 zona3 zona3 zona7 zona7 zona7 zona7";
+}
+
+.zona1 {
+    grid-area: zona1;
+}
+
+.zona2 {
+    grid-area: zona2;
+}
+
+.zona3 {
+    grid-area: zona3;
+}
+
+.zona4 {
+    grid-area: zona4;
+}
+
+.zona5 {
+    grid-area: zona5;
+}
+
+.zona6 {
+    grid-area: zona6;
+}
+
+.zona7 {
+    grid-area: zona7;
+}
+
+.zona8 {
+    grid-area: zona8;
+}
+
+/* Impiedica elementele sa forteze latimea gridului */
+main > * {
+    min-width: 0;
+}
+
+figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+#carti-recomandate table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+}
+
+#carti-recomandate th,
+#carti-recomandate td {
+    overflow-wrap: anywhere;
+}
+
+#videoclipuri iframe {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* GRID - ECRAN MEDIU */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    html {
+        font-size: 15px;
+    }
+
+    main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "zona1 zona1"
+            "zona2 zona2"
+            "zona5 zona6"
+            "zona8 zona8"
+            "zona4 zona3"
+            "zona7 zona7";
+    }
+}
+
+/* GRID - ECRAN MIC */
+@media screen and (max-width: 600px) {
+
+    html {
+        font-size: 14px;
+    }
+
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "zona1"
+            "zona2"
+            "zona3"
+            "zona4"
+            "zona5"
+            "zona6"
+            "zona7"
+            "zona8";
+    }
+
+    /* Dezactivam animatiile pe ecran mic */
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+    }
 }
