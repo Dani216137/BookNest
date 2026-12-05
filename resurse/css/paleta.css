@@ -12,6 +12,12 @@ body {
     padding-inline: var(--spatiere-pagina);
     color: var(--culoare-text);
     font-size: 1rem;
+    font-family: 'Lora', serif;
+}
+
+.fa-solid {
+    color: var(--culoare-accent);
+    margin-right: 0.4rem;
 }
 
 html {
