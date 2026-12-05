@@ -4,8 +4,12 @@ body {
     --culoare-fundal: #F4F1EA;
     --culoare-accent: #806447;
     --culoare-text: #252A24;
+    --spatiere-pagina: 2rem;
+    --spatiu-grid: 1.25rem;
+    --padding-zone: 1rem;
 
     background-color: var(--culoare-fundal);
+    padding-inline: var(--spatiere-pagina);
     color: var(--culoare-text);
     font-size: 1rem;
 }
@@ -26,7 +30,7 @@ h2 {
 h3 {
     font-size: 1.25rem;
 }
-
+ /* Stilizare main */
 main {
     display: grid;
     grid-template-columns: repeat(12, minmax(0,1fr));
@@ -35,6 +39,35 @@ main {
         "zona2 zona2 zona2 zona2 zona2 zona2 zona8 zona8 zona8 zona8 zona8 zona8"
         "zona5 zona5 zona5 zona6 zona6 zona6 zona8 zona8 zona8 zona8 zona8 zona8"
         "zona4 zona4 zona4 zona4 zona3 zona3 zona3 zona3 zona7 zona7 zona7 zona7";
+
+    gap: var(--spatiu-grid);
+
+}
+
+
+/* Stilizare header si footer */
+header,
+footer {
+    padding: var(--padding-zone);
+    border: 2px solid var(--culoare-accent);
+    border-radius: 12px;
+    box-shadow: 0 3px 8px var(--culoare-accent);
+}
+
+header {
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+}
+
+header h1,
+header a,
+footer a {
+    color: var(--culoare-fundal);
+}
+
+footer {
+    background-color: var(--culoare-inchisa);
+    color: var(--culoare-fundal);
 }
 
 .zona1 {
@@ -72,12 +105,33 @@ main {
 /* Impiedica elementele sa forteze latimea gridului */
 main > * {
     min-width: 0;
+    padding: var(--padding-zone);
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-accent);
+    border-radius: 10px;
+    box-shadow: 0 3px 8px var(--culoare-accent);
+}
+
+figure {
+    width: 100%;
+    margin-inline: auto;
 }
 
 figure img {
     display: block;
-    max-width: 100%;
+    width: 100%;
+    min-width: 180px;
+    max-width: 700px;
     height: auto;
+}
+
+#videoclipuri iframe {
+    display: block;
+    width: 100%;
+    min-width: 240px;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
 }
 
 #carti-recomandate table {
@@ -91,13 +145,6 @@ figure img {
     overflow-wrap: anywhere;
 }
 
-#videoclipuri iframe {
-    display: block;
-    width: 100%;
-    max-width: 560px;
-    height: auto;
-    aspect-ratio: 16 / 9;
-}
 
 /* GRID - ECRAN MEDIU */
 @media screen and (min-width: 601px) and (max-width: 1024px) {
@@ -115,6 +162,11 @@ figure img {
             "zona8 zona8"
             "zona4 zona3"
             "zona7 zona7";
+    }
+    body {
+        --spatiere-pagina: 1.25rem;
+        --spatiu-grid: 1rem;
+        --padding-zone: 0.8rem;
     }
 }
 
@@ -143,5 +195,11 @@ figure img {
     *::before,
     *::after {
         animation: none !important;
+    }
+
+    body {
+        --spatiere-pagina: 0.5rem;
+        --spatiu-grid: 0.5rem;
+        --padding-zone: 0.6rem;
     }
 }
