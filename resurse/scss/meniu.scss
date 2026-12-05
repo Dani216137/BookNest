@@ -1,0 +1,312 @@
+$inaltime-meniu: 3.5rem;
+$spatiu-meniu: 0.5rem;
+$durata-tranzitie: 0.4s;
+
+$culoare-meniu: var(--culoare-principala);
+$culoare-text-meniu: var(--culoare-fundal);
+$culoare-hover: var(--culoare-accent);
+
+$culoare-fundal: var(--culoare-fundal);
+$culoare-accent: var(--culoare-accent);
+
+%link-baza {
+    border-radius: 0.4rem;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+// Meniul principal
+.meniu-principal {
+    position: relative;
+    z-index: 20;
+
+    // Lista principala
+    .lista-meniu {
+        display: flex;
+        align-items: center;
+        gap: $spatiu-meniu;
+
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        > li {
+            position: relative;
+            list-style: none;
+        }
+
+        // Linkurile principale
+        .link-meniu {
+            @extend %link-baza;
+
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+
+            min-height: $inaltime-meniu;
+            padding: 0.75rem 1rem;
+
+            background-color: $culoare-meniu;
+            color: $culoare-text-meniu;
+
+            // Gradientul glisant
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+
+                width: 200%;
+                height: 100%;
+
+                background: linear-gradient(
+                    to right,
+                    $culoare-meniu 50%,
+                    $culoare-hover 50%
+                );
+
+                z-index: -1;
+                transition: transform 0.5s ease;
+            }
+
+            // Deplasarea gradientului la hover
+            &:hover::before,
+            &:focus-visible::before {
+                transform: translateX(-50%);
+            }
+
+            i,
+            span {
+                position: relative;
+                z-index: 1;
+            }
+        }
+
+        // Submeniurile
+        .submeniu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+
+            min-width: 12rem;
+            margin: 0;
+            padding: 0.4rem;
+
+            background-color: $culoare-fundal;
+            border: 1px solid $culoare-accent;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 10px $culoare-accent;
+
+            list-style: none;
+
+            transform: scaleY(0);
+            transform-origin: center;
+            opacity: 0;
+            visibility: hidden;
+
+            transition:
+                transform $durata-tranzitie ease,
+                opacity $durata-tranzitie ease,
+                visibility $durata-tranzitie ease;
+
+            li {
+                list-style: none;
+            }
+
+            a {
+                @extend %link-baza;
+
+                display: block;
+                padding: 0.7rem 1rem;
+
+                color: var(--culoare-text);
+
+                transition:
+                    background-color $durata-tranzitie ease,
+                    color $durata-tranzitie ease;
+
+                &:hover,
+                &:focus-visible {
+                    background-color: $culoare-hover;
+                    color: $culoare-text-meniu;
+                }
+            }
+        }
+
+        // Deschiderea submeniului
+        > li:hover > .submeniu,
+        > li:focus-within > .submeniu {
+            transform: scaleY(1);
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    // Hamburger-ul este ascuns pe desktop
+    .buton-meniu {
+        display: none;
+    }
+}
+
+/* MENIU - ECRAN MEDIU */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    .meniu-principal {
+
+        .lista-meniu {
+            gap: 0.4rem;
+
+            .link-meniu {
+                width: 3.2rem;
+                height: 3.2rem;
+                min-height: 3.2rem;
+
+                padding: 0.5rem;
+                justify-content: center;
+
+                font-size: 0.9rem;
+
+                /* Ascundem textele */
+                span {
+                    display: none;
+                }
+
+                /* Pastram iconurile */
+                i {
+                    font-size: 1.3rem;
+                    margin: 0;
+                }
+            }
+        }
+    }
+}
+
+
+/* MENIU - ECRAN MIC */
+@media screen and (max-width: 600px) {
+
+    .meniu-principal {
+
+        /* Buton hamburger */
+        .buton-meniu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            width: 3rem;
+            height: 2.5rem;
+            padding: 0.5rem;
+
+            background-color: $culoare-meniu;
+            border: 2px solid $culoare-accent;
+            border-radius: 0.4rem;
+            cursor: pointer;
+
+            .bara-meniu {
+                display: block;
+                width: 100%;
+                height: 3px;
+                background-color: $culoare-text-meniu;
+                border-radius: 2px;
+                transition: transform 0.3s ease,
+                            opacity 0.3s ease;
+            }
+        }
+
+        /* Lista principala ascunsa initial */
+        .lista-meniu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+
+            width: min(20rem, 90vw);
+            padding: 0.5rem;
+
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.3rem;
+
+            background-color: $culoare-fundal;
+            border: 1px solid $culoare-accent;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 10px $culoare-accent;
+
+            /* Afisarea meniului */
+            &.meniu-deschis {
+                display: flex;
+            }
+
+            > li {
+                width: 100%;
+            }
+
+            /* Optiunile principale */
+            .link-meniu {
+                width: 100%;
+                justify-content: flex-start;
+
+                background-color: $culoare-meniu;
+                color: $culoare-text-meniu;
+
+                &::before {
+                    display: none;
+                }
+
+                &:hover,
+                &:focus-visible {
+                    background-color: $culoare-hover;
+                    color: $culoare-text-meniu;
+                }
+            }
+
+            /* Submeniurile pe mobil */
+            .submeniu {
+                position: static;
+                min-width: 0;
+                padding: 0;
+                margin: 0;
+
+                border: 0;
+                box-shadow: none;
+
+                transform: rotateX(-90deg);
+                transform-origin: top;
+                opacity: 0;
+                visibility: hidden;
+                max-height: 0;
+                overflow: hidden;
+
+                transition:
+                    transform 0.4s ease,
+                    opacity 0.4s ease,
+                    max-height 0.4s ease,
+                    visibility 0.4s ease;
+
+                a {
+                    padding-left: 2rem;
+                    background-color: $culoare-fundal;
+                    color: var(--culoare-text);
+
+                    &:hover,
+                    &:focus-visible {
+                        background-color: $culoare-hover;
+                        color: $culoare-text-meniu;
+                    }
+                }
+            }
+
+            /* Deschiderea animata a submeniului */
+            > li.submeniu-activ > .submeniu {
+                transform: rotateX(0deg);
+                opacity: 1;
+                visibility: visible;
+                max-height: 20rem;
+            }
+        }
+    }
+}

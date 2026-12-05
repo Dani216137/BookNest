@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
 
     <link rel="stylesheet" href="resurse/css/paleta.css">
+    <link rel="stylesheet" href="resurse/css/meniu.css">
 </head>
 
 
@@ -38,19 +39,92 @@
             <p>Descopera carti pentru toate gusturile</p>
         </hgroup>
 
-        <nav>
-            <ul>
-                <li><a href="/">Acasa</a>
-                  <ul>
-                    <li><a href="#prezentare">Prezentare</a></li>
-                    <li><a href="#categorii">Categorii de carti</a></li>
-                  </ul>
+
+        <nav class="meniu-principal">
+
+            <!-- Buton hamburger pentru mobil -->
+            <button class="buton-meniu"
+                    type="button"
+                    aria-label="Deschide meniul"
+                    aria-expanded="false"
+                    aria-controls="lista-meniu">
+
+                <span class="bara-meniu"></span>
+                <span class="bara-meniu"></span>
+                <span class="bara-meniu"></span>
+
+            </button>
+
+            <ul class="lista-meniu" id="lista-meniu">
+
+                <!-- Acasa: submenu cu sectiuni din pagina -->
+                <li class="item-meniu">
+
+                    <a href="/" class="link-meniu">
+                        <i class="fa-solid fa-house" aria-hidden="true"></i>
+                        <span>Acasa</span>
+                    </a>
+
+                    <ul class="submeniu">
+
+                        <li>
+                            <a href="#prezentare">Prezentare</a>
+                        </li>
+
+                        <li>
+                            <a href="#categorii">Categorii de carti</a>
+                        </li>
+
+                    </ul>
+
                 </li>
 
-                <li><a href="/catalog">Catalog</a></li>
-                <li><a href="/despre-noi">Despre noi</a></li>
-                <li><a href="/contact">Contact</a></li>
+                <!-- Catalog: submenu cu pagini viitoare -->
+                <li class="item-meniu">
+
+                    <a href="/catalog" class="link-meniu">
+                        <i class="fa-solid fa-book" aria-hidden="true"></i>
+                        <span>Catalog</span>
+                    </a>
+
+                    <ul class="submeniu">
+
+                        <li>
+                            <a href="/catalog/beletristica">Beletristica</a>
+                        </li>
+
+                        <li>
+                            <a href="/catalog/copii">Carti pentru copii</a>
+                        </li>
+
+                        <li>
+                            <a href="/catalog/educationale">Carti educationale</a>
+                        </li>
+
+                        <li>
+                            <a href="/catalog/non-fictiune">Non-fictiune</a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                    <li class="item-meniu">
+                        <a href="/despre-noi" class="link-meniu">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>Despre noi</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/contact" class="link-meniu">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span>Contact</span>
+                    </a>
+                </li>
+
             </ul>
+
         </nav>
     </header>
     <main>
@@ -351,7 +425,7 @@
                 <span class="sageata">&#8593;</span>
             </div>
         </a>
-        
+
         <br>
         <small>
             &copy; 2026 BookNest. Toate drepturile rezervate.
@@ -372,6 +446,81 @@
             this.classList.add("tab-activ");
         });
     });
+    // Meniu hamburger
+    const butonMeniu = document.querySelector(".buton-meniu");
+    const listaMeniu = document.querySelector(".lista-meniu");
+
+    butonMeniu.addEventListener("click", function() {
+
+        const meniuEsteDeschis =
+            listaMeniu.classList.toggle("meniu-deschis");
+
+        butonMeniu.setAttribute(
+            "aria-expanded",
+            meniuEsteDeschis
+        );
+
+        butonMeniu.setAttribute(
+            "aria-label",
+            meniuEsteDeschis ? "Inchide meniul" : "Deschide meniul"
+        );
+
+    });
+
+// Submeniuri pentru dispozitive mobile
+const elementeCuSubmeniu = document.querySelectorAll(
+    ".item-meniu"
+);
+
+elementeCuSubmeniu.forEach(function(element) {
+
+    const linkPrincipal = element.querySelector(
+        ":scope > .link-meniu"
+    );
+
+    const submeniu = element.querySelector(
+        ":scope > .submeniu"
+    );
+
+    if (!submeniu) {
+        return;
+    }
+
+    linkPrincipal.setAttribute("aria-expanded", "false");
+
+    linkPrincipal.addEventListener("click", function(event) {
+
+        if (window.matchMedia("(max-width: 600px)").matches) {
+
+            event.preventDefault();
+
+            const eraDeschis = element.classList.contains(
+                "submeniu-activ"
+            );
+
+            // Inchidem celelalte submeniuri
+            elementeCuSubmeniu.forEach(function(altElement) {
+
+                altElement.classList.remove("submeniu-activ");
+
+                const altLink = altElement.querySelector(
+                    ":scope > .link-meniu"
+                );
+
+                if (altLink) {
+                    altLink.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            // Deschidem submeniul selectat
+            if (!eraDeschis) {
+                element.classList.add("submeniu-activ");
+                linkPrincipal.setAttribute("aria-expanded", "true");
+            }
+        }
+    });
+});
+
 </script>
 </body>
 
