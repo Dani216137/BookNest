@@ -1,0 +1,14 @@
+body {
+    --culoare-principala: #315C45;
+    --culoare-inchisa: #034618;
+    --culoare-fundal: #F4F1EA;
+    --culoare-accent: #806447;
+    --culoare-text: #252A24;
+
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+}
+
+h1 {
+    color: var(--culoare-principala);
+}
