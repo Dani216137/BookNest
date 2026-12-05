@@ -140,15 +140,77 @@ figure img {
     aspect-ratio: 16 / 9;
 }
 
-#carti-recomandate table {
+/* Containerul tabelului */
+.container-tabel {
     width: 100%;
     max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Tabel */
+#carti-recomandate table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
     table-layout: fixed;
 }
 
+/* Caption sub tabel */
+#carti-recomandate caption {
+    caption-side: bottom;
+    padding-top: 0.6rem;
+}
+
+/* Celulele tabelului */
 #carti-recomandate th,
 #carti-recomandate td {
+    border: 1px solid var(--culoare-accent);
+    padding: 0.5rem;
     overflow-wrap: anywhere;
+}
+
+/* Bordere mai groase pentru antet */
+#carti-recomandate thead th {
+    border: 3px solid var(--culoare-principala);
+}
+
+/* Randuri alternative - impar */
+#carti-recomandate tbody tr:nth-child(odd) {
+    color: var(--culoare-principala);
+    box-shadow: 0 2px 5px var(--culoare-accent);
+}
+
+/* Randuri alternative - par */
+#carti-recomandate tbody tr:nth-child(even) {
+    color: var(--culoare-accent);
+    box-shadow: 0 2px 5px var(--culoare-principala);
+}
+
+/* Tranzitii hover */
+#carti-recomandate tbody tr {
+    transition: background-color 0.75s ease,
+                color 0.75s ease;
+}
+
+#carti-recomandate tbody td {
+    transition: font-size 0.75s ease;
+}
+
+/* Efect la trecerea cursorului */
+#carti-recomandate tbody tr:hover {
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+}
+
+#carti-recomandate tbody tr:hover td {
+    font-size: 120%;
+}
+
+/* Scroll orizontal pe ecrane medii si mici */
+@media screen and (max-width: 1024px) {
+    #carti-recomandate table {
+        min-width: 560px;
+    }
 }
 
 
