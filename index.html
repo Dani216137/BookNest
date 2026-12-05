@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="resurse/css/paleta.css">
 </head>
 
+
 <body id="inceput" >
     <header>
         <hgroup>
@@ -242,32 +243,38 @@
         <section id="videoclipuri">
             <h2>Videoclipuri despre carti</h2>
 
-            <div>
-                <a href="https://www.youtube.com/embed/9mnNkdbeIXc"
-                target="videoBookNest">
-                    Trailer PAWS
-                </a>
-                <br>
-                <a href="https://www.youtube.com/embed/by_o10yv_IU"
-                target="videoBookNest">
-                    Cum se realizeaza un book trailer
-                </a>
-                <br>
-                <a href="https://www.youtube.com/embed/v3JN0W8HOro"
-                target="videoBookNest">
-                    Trailer KATABASIS
-                </a>
-            </div>
+            <div class="container-iframe">
 
-            <iframe
-                referrerpolicy="strict-origin-when-cross-origin"
-                name="videoBookNest"
-                width="560"
-                height="315"
-                src="https://www.youtube.com/embed/v3JN0W8HOro"
-                title="Videoclipuri despre carti BookNest"
-                allowfullscreen>
-            </iframe>
+                <div class="taburi-iframe">
+
+                    <a href="https://www.youtube.com/embed/9mnNkdbeIXc"
+                    target="videoBookNest">
+                        Trailer PAWS
+                    </a>
+
+                    <a href="https://www.youtube.com/embed/by_o10yv_IU"
+                    target="videoBookNest">
+                        Cum se realizeaza un book trailer
+                    </a>
+
+                    <a href="https://www.youtube.com/embed/v3JN0W8HOro"
+                    target="videoBookNest" class="tab-activ">
+                        Trailer KATABASIS
+                    </a>
+
+                </div>
+
+                <iframe
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    name="videoBookNest"
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/v3JN0W8HOro"
+                    title="Videoclipuri despre carti BookNest"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
 
         </section>
         <section id="intrebari-frecvente">
@@ -347,6 +354,20 @@
             <time datetime="2026-12-03">3 decembrie 2026</time>.
         </small>
     </footer>
+    <script>
+    const linkuriTaburi = document.querySelectorAll(".taburi-iframe a");
+
+    linkuriTaburi.forEach(function(link) {
+        link.addEventListener("click", function() {
+
+            linkuriTaburi.forEach(function(tab) {
+                tab.classList.remove("tab-activ");
+            });
+
+            this.classList.add("tab-activ");
+        });
+    });
+</script>
 </body>
 
 </html>
