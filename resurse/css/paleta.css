@@ -353,8 +353,101 @@ figure img {
         --spatiu-grid: 0.5rem;
         --padding-zone: 0.6rem;
     }
-    
+
     .taburi-iframe a {
     flex: 0 0 auto;
     }
+}
+
+/* Buton Link Top */
+#link-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    display: block;
+    width: 3.8rem;
+    height: 3.8rem;
+    z-index: 1000;
+
+    opacity: 0.65;
+    text-decoration: none;
+
+    transition: opacity 0.4s ease;
+}
+
+/* Cercul care se roteste */
+#triunghi {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    border: 2px dashed var(--culoare-accent);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        var(--culoare-inchisa),
+        var(--culoare-principala),
+        var(--culoare-inchisa)
+    );
+
+    transition: transform 0.5s ease;
+}
+
+.sageata {
+    display: inline-block;
+    color: var(--culoare-fundal);
+    font-size: 2rem;
+    line-height: 1;
+    transition: transform 0.5s ease;
+}
+
+/* Rotirea cercului */
+#link-top:hover #triunghi {
+    transform: rotate(360deg);
+}
+
+/* Sageata ramane orientata in sus */
+#link-top:hover .sageata {
+    transform: rotate(-360deg);
+}
+
+/* Butonul devine opac la hover */
+#link-top:hover,
+#link-top:focus-visible {
+    opacity: 1;
+}
+
+/* Tooltip */
+#link-top::after {
+    content: "Inapoi la inceputul paginii";
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+
+    width: max-content;
+    padding: 0.5rem 0.75rem;
+
+    background-color: var(--culoare-inchisa);
+    color: var(--culoare-fundal);
+    border-radius: 0.4rem;
+
+    font-size: 0.8rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease,
+                visibility 0.3s ease;
+}
+
+/* Afisarea tooltip-ului */
+#link-top:hover::after,
+#link-top:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
 }
