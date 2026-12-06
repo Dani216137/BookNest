@@ -1,0 +1,197 @@
+/* Margini generale pentru paginile printate */
+@page {
+    margin: 1cm;
+}
+
+@page :left {
+    margin-left: 3cm;
+    margin-right: 1cm;
+}
+
+@page :right {
+    margin-left: 1cm;
+    margin-right: 3cm;
+}
+
+@media print {
+
+    /* Fundal alb si text negru */
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Eliminam efectele decorative */
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    /* Linkurile devin text normal */
+    a,
+    a:visited,
+    a:hover,
+    a:active {
+        color: black !important;
+        text-decoration: none !important;
+        background: none !important;
+    }
+
+    /* Ascundem imaginile si elementele media */
+    figure,
+    picture,
+    img,
+    video,
+    audio,
+    iframe,
+    object,
+    embed,
+    .container-iframe,
+    #link-top {
+        display: none !important;
+    }
+
+    /* Gridul principal devine block */
+    main {
+        display: block !important;
+    }
+
+    main > * {
+        display: block !important;
+        width: 100%;
+        min-width: 0;
+    }
+}
+@media print {
+
+    /* Antetul primei pagini */
+    header {
+        break-after: page;
+        page-break-after: always;
+    }
+
+    /* Ascundem sloganul */
+    header hgroup p {
+        display: none !important;
+    }
+
+    /* Titlul site-ului */
+    header h1 {
+        text-align: center;
+        color: black !important;
+    }
+
+    /* Ascundem butonul hamburger */
+    .buton-meniu {
+        display: none !important;
+    }
+
+    /* Meniul devine lista verticala */
+    .lista-meniu {
+        display: block !important;
+        list-style: disc;
+        padding-left: 1.5rem;
+    }
+
+    .lista-meniu > li {
+        display: list-item;
+        position: static;
+        margin: 0.3rem 0;
+    }
+
+    /* Linkurile principale devin text simplu */
+    .lista-meniu > li > .link-meniu {
+        display: inline;
+        padding: 0;
+        min-height: 0;
+        background: none !important;
+        color: black !important;
+    }
+
+    .lista-meniu .link-meniu::before,
+    .lista-meniu .link-meniu i {
+        display: none !important;
+    }
+
+    .lista-meniu .link-meniu span {
+        position: static;
+    }
+
+    /* Ascundem submeniurile */
+    .lista-meniu .submeniu {
+        display: none !important;
+    }
+
+    .meniu-principal .lista-meniu {
+        display: block !important;
+        list-style-type: disc !important;
+        padding-left: 1.5rem !important;
+        margin: 0.5rem 0 !important;
+    }
+
+    .meniu-principal .lista-meniu > li {
+        display: list-item !important;
+        list-style-type: disc !important;
+        margin: 0.2rem 0 !important;
+    }
+
+    .meniu-principal .lista-meniu > li > .link-meniu {
+        display: inline !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: none !important;
+        color: black !important;
+        line-height: 1.3;
+    }
+}
+
+@media print {
+
+    /* Bannerul de pe prima pagina */
+    .banner-print {
+        position: absolute;
+        top: 245mm;
+        bottom: auto;
+        left: 15%;
+        width: 70%;
+        box-sizing: border-box;
+        padding: 0.5rem;
+        border: 4px inset black;
+        color: black !important;
+        background: white !important;
+        text-align: center;
+        font-weight: bold;
+        z-index: 1000;
+    }
+
+    /* Watermark pe fiecare pagina */
+    .watermark-print {
+        position: fixed;
+        right: 0;
+        bottom: 1.2cm;
+        width: 4cm;
+        height: 1cm;
+        box-sizing: border-box;
+        margin: 0;
+        border: 3px solid black;
+        border-radius: 0.3cm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: black !important;
+        font-weight: bold;
+        font-size: 8pt;
+        line-height: 1;
+        text-align: center;
+        opacity: 0.4;
+        z-index: 1001;
+    }
+
+    /* Footerul incepe pe o pagina noua */
+    footer {
+        break-before: page;
+        page-break-before: always;
+    }
+}
