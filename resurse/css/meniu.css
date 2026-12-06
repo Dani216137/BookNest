@@ -128,9 +128,7 @@
       /* Prima bara */
       /* Bara din mijloc */
       /* Ultima bara */
-      /* Prima bara */
-      /* Bara din mijloc */
-      /* Ultima bara */ }
+      /* Delay diferit pentru fiecare bara */ }
       .meniu-principal .buton-meniu .bara-meniu {
         --deplasare-y: 0%;
         display: block;
@@ -150,12 +148,11 @@
       .meniu-principal .buton-meniu .bara-meniu:nth-child(3) {
         bottom: 0.5rem; }
       .meniu-principal .buton-meniu .bara-meniu:nth-child(1) {
-        top: 0.5rem; }
+        animation-delay: 0ms; }
       .meniu-principal .buton-meniu .bara-meniu:nth-child(2) {
-        top: 50%;
-        transform: translateY(-50%); }
+        animation-delay: 300ms; }
       .meniu-principal .buton-meniu .bara-meniu:nth-child(3) {
-        bottom: 0.5rem; }
+        animation-delay: 600ms; }
     .meniu-principal .lista-meniu {
       display: none;
       position: absolute;

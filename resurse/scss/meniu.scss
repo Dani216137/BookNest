@@ -1,6 +1,7 @@
 $inaltime-meniu: 3.5rem;
 $spatiu-meniu: 0.5rem;
 $durata-tranzitie: 0.4s;
+$timp-intre-bare: 300ms;
 
 $culoare-meniu: var(--culoare-principala);
 $culoare-text-meniu: var(--culoare-fundal);
@@ -263,6 +264,13 @@ $culoare-accent: var(--culoare-accent);
         /* Ultima bara */
         .bara-meniu:nth-child(3) {
             bottom: 0.5rem;
+        }
+
+        /* Delay diferit pentru fiecare bara */
+        @for $i from 1 through 3 {
+            .bara-meniu:nth-child(#{$i}) {
+                animation-delay: ($i - 1) * $timp-intre-bare;
+            }
         }
 
     }
