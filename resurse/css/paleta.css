@@ -451,3 +451,41 @@ figure img {
     opacity: 1;
     visibility: visible;
 }
+
+/* Footer impartit in doua coloane */
+.footer-detalii {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.footer-detalii address {
+    margin: 0;
+    transform: none;
+}
+
+.footer-locatie {
+    min-width: 0;
+    transform: translateY(-6rem);
+}
+
+.footer-locatie p {
+    margin-top: 0;
+}
+
+.footer-locatie iframe {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: 350px;
+    border: 0;
+}
+
+/* Pe mobil, coloanele devin verticale */
+@media screen and (max-width: 600px) {
+    .footer-detalii {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
