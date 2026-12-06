@@ -341,7 +341,7 @@ figure img {
             "zona8";
     }
 
-    /* Dezactivam animatiile pe ecran mic */
+    /* Dezactivam animatiile pe ecran mic 
     *,
     *::before,
     *::after {
@@ -357,6 +357,7 @@ figure img {
     .taburi-iframe a {
     flex: 0 0 auto;
     }
+    */
 }
 
 /* Buton Link Top */

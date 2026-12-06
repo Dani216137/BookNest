@@ -1,224 +1,218 @@
-.meniu-principal .lista-meniu .submeniu a, .meniu-principal .lista-meniu .link-meniu {
+.meniu-principal .lista-meniu .link-meniu, .meniu-principal .lista-meniu .submeniu a {
   border-radius: 0.4rem;
   text-decoration: none;
-  box-sizing: border-box;
-}
+  box-sizing: border-box; }
 
+/* Animatia de aparitie a hamburgerului */
+@keyframes aparitie-hamburger {
+  0% {
+    background-color: var(--culoare-accent);
+    transform: translateY(var(--deplasare-y)) scaleX(0.2) rotate(-12deg);
+    opacity: 0; }
+  50% {
+    background-color: var(--culoare-inchisa);
+    transform: translateY(var(--deplasare-y)) scaleX(1.1) rotate(5deg);
+    opacity: 0.6; }
+  100% {
+    background-color: var(--culoare-fundal);
+    transform: translateY(var(--deplasare-y)) scaleX(1) rotate(0deg);
+    opacity: 1; } }
 .meniu-principal {
   position: relative;
-  z-index: 20;
-}
-.meniu-principal .lista-meniu {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.meniu-principal .lista-meniu > li {
-  position: relative;
-  list-style: none;
-}
-.meniu-principal .lista-meniu .link-meniu {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 3.5rem;
-  padding: 0.75rem 1rem;
-  background-color: var(--culoare-principala);
-  color: var(--culoare-fundal);
-}
-.meniu-principal .lista-meniu .link-meniu::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%;
-  height: 100%;
-  background: linear-gradient(to right, var(--culoare-principala) 50%, var(--culoare-accent) 50%);
-  z-index: -1;
-  transition: transform 0.5s ease;
-}
-.meniu-principal .lista-meniu .link-meniu:hover::before, .meniu-principal .lista-meniu .link-meniu:focus-visible::before {
-  transform: translateX(-50%);
-}
-.meniu-principal .lista-meniu .link-meniu i,
-.meniu-principal .lista-meniu .link-meniu span {
-  position: relative;
-  z-index: 1;
-}
-.meniu-principal .lista-meniu .submeniu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 12rem;
-  margin: 0;
-  padding: 0.4rem;
-  background-color: var(--culoare-fundal);
-  border: 1px solid var(--culoare-accent);
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 10px var(--culoare-accent);
-  list-style: none;
-  transform: scaleY(0);
-  transform-origin: center;
-  opacity: 0;
-  visibility: hidden;
-  transition: transform 0.4s ease, opacity 0.4s ease, visibility 0.4s ease;
-}
-.meniu-principal .lista-meniu .submeniu li {
-  list-style: none;
-}
-.meniu-principal .lista-meniu .submeniu a {
-  display: block;
-  padding: 0.7rem 1rem;
-  color: var(--culoare-text);
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-.meniu-principal .lista-meniu .submeniu a:hover, .meniu-principal .lista-meniu .submeniu a:focus-visible {
-  background-color: var(--culoare-accent);
-  color: var(--culoare-fundal);
-}
-.meniu-principal .lista-meniu > li:hover > .submeniu,
-.meniu-principal .lista-meniu > li:focus-within > .submeniu {
-  transform: scaleY(1);
-  opacity: 1;
-  visibility: visible;
-}
-.meniu-principal .buton-meniu {
-  display: none;
-}
+  z-index: 20; }
+  .meniu-principal .lista-meniu {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none; }
+    .meniu-principal .lista-meniu > li {
+      position: relative;
+      list-style: none; }
+    .meniu-principal .lista-meniu .link-meniu {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 3.5rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--culoare-principala);
+      color: var(--culoare-fundal); }
+      .meniu-principal .lista-meniu .link-meniu::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200%;
+        height: 100%;
+        background: linear-gradient(to right, var(--culoare-principala) 50%, var(--culoare-accent) 50%);
+        z-index: -1;
+        transition: transform 0.5s ease; }
+      .meniu-principal .lista-meniu .link-meniu:hover::before, .meniu-principal .lista-meniu .link-meniu:focus-visible::before {
+        transform: translateX(-50%); }
+      .meniu-principal .lista-meniu .link-meniu i,
+      .meniu-principal .lista-meniu .link-meniu span {
+        position: relative;
+        z-index: 1; }
+    .meniu-principal .lista-meniu .submeniu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 12rem;
+      margin: 0;
+      padding: 0.4rem;
+      background-color: var(--culoare-fundal);
+      border: 1px solid var(--culoare-accent);
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 10px var(--culoare-accent);
+      list-style: none;
+      transform: scaleY(0);
+      transform-origin: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.4s ease, opacity 0.4s ease, visibility 0.4s ease; }
+      .meniu-principal .lista-meniu .submeniu li {
+        list-style: none; }
+      .meniu-principal .lista-meniu .submeniu a {
+        display: block;
+        padding: 0.7rem 1rem;
+        color: var(--culoare-text);
+        transition: background-color 0.4s ease, color 0.4s ease; }
+        .meniu-principal .lista-meniu .submeniu a:hover, .meniu-principal .lista-meniu .submeniu a:focus-visible {
+          background-color: var(--culoare-accent);
+          color: var(--culoare-fundal); }
+    .meniu-principal .lista-meniu > li:hover > .submeniu,
+    .meniu-principal .lista-meniu > li:focus-within > .submeniu {
+      transform: scaleY(1);
+      opacity: 1;
+      visibility: visible; }
+  .meniu-principal .buton-meniu {
+    display: none; }
 
 /* MENIU - ECRAN MEDIU */
 @media screen and (min-width: 601px) and (max-width: 1024px) {
   .meniu-principal .lista-meniu {
-    gap: 0.4rem;
-  }
-  .meniu-principal .lista-meniu .link-meniu {
-    width: 3.2rem;
-    height: 3.2rem;
-    min-height: 3.2rem;
-    padding: 0.5rem;
-    justify-content: center;
-    font-size: 0.9rem;
-    /* Ascundem textele */
-  }
-  .meniu-principal .lista-meniu .link-meniu span {
-    display: none;
-  }
-  .meniu-principal .lista-meniu .link-meniu {
-    /* Pastram iconurile */
-  }
-  .meniu-principal .lista-meniu .link-meniu i {
-    font-size: 1.3rem;
-    margin: 0;
-  }
-}
+    gap: 0.4rem; }
+    .meniu-principal .lista-meniu .link-meniu {
+      width: 3.2rem;
+      height: 3.2rem;
+      min-height: 3.2rem;
+      padding: 0.5rem;
+      justify-content: center;
+      font-size: 0.9rem;
+      /* Ascundem textele */
+      /* Pastram iconurile */ }
+      .meniu-principal .lista-meniu .link-meniu span {
+        display: none; }
+      .meniu-principal .lista-meniu .link-meniu i {
+        font-size: 1.3rem;
+        margin: 0; } }
 /* MENIU - ECRAN MIC */
 @media screen and (max-width: 600px) {
   .meniu-principal {
     /* Buton hamburger */
-  }
-  .meniu-principal .buton-meniu {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 3rem;
-    height: 2.5rem;
-    padding: 0.5rem;
-    background-color: var(--culoare-principala);
-    border: 2px solid var(--culoare-accent);
-    border-radius: 0.4rem;
-    cursor: pointer;
-  }
-  .meniu-principal .buton-meniu .bara-meniu {
-    display: block;
-    width: 100%;
-    height: 3px;
-    background-color: var(--culoare-fundal);
-    border-radius: 2px;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-  }
-  .meniu-principal {
-    /* Lista principala ascunsa initial */
-  }
-  .meniu-principal .lista-meniu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: min(20rem, 90vw);
-    padding: 0.5rem;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.3rem;
-    background-color: var(--culoare-fundal);
-    border: 1px solid var(--culoare-accent);
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 10px var(--culoare-accent);
-    /* Afisarea meniului */
-  }
-  .meniu-principal .lista-meniu.meniu-deschis {
-    display: flex;
-  }
-  .meniu-principal .lista-meniu > li {
-    width: 100%;
-  }
-  .meniu-principal .lista-meniu {
-    /* Optiunile principale */
-  }
-  .meniu-principal .lista-meniu .link-meniu {
-    width: 100%;
-    justify-content: flex-start;
-    background-color: var(--culoare-principala);
-    color: var(--culoare-fundal);
-  }
-  .meniu-principal .lista-meniu .link-meniu::before {
-    display: none;
-  }
-  .meniu-principal .lista-meniu .link-meniu:hover, .meniu-principal .lista-meniu .link-meniu:focus-visible {
-    background-color: var(--culoare-accent);
-    color: var(--culoare-fundal);
-  }
-  .meniu-principal .lista-meniu {
-    /* Submeniurile pe mobil */
-  }
-  .meniu-principal .lista-meniu .submeniu {
-    position: static;
-    min-width: 0;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    box-shadow: none;
-    transform: rotateX(-90deg);
-    transform-origin: top;
-    opacity: 0;
-    visibility: hidden;
-    max-height: 0;
-    overflow: hidden;
-    transition: transform 0.4s ease, opacity 0.4s ease, max-height 0.4s ease, visibility 0.4s ease;
-  }
-  .meniu-principal .lista-meniu .submeniu a {
-    padding-left: 2rem;
-    background-color: var(--culoare-fundal);
-    color: var(--culoare-text);
-  }
-  .meniu-principal .lista-meniu .submeniu a:hover, .meniu-principal .lista-meniu .submeniu a:focus-visible {
-    background-color: var(--culoare-accent);
-    color: var(--culoare-fundal);
-  }
-  .meniu-principal .lista-meniu {
-    /* Deschiderea animata a submeniului */
-  }
-  .meniu-principal .lista-meniu > li.submeniu-activ > .submeniu {
-    transform: rotateX(0deg);
-    opacity: 1;
-    visibility: visible;
-    max-height: 20rem;
-  }
-}
+    /* Lista principala ascunsa initial */ }
+    .meniu-principal .buton-meniu {
+      position: relative;
+      display: block;
+      width: 3rem;
+      height: 2.5rem;
+      padding: 0.5rem;
+      background-color: var(--culoare-principala);
+      border: 2px solid var(--culoare-accent);
+      border-radius: 0.4rem;
+      cursor: pointer;
+      /* Prima bara */
+      /* Bara din mijloc */
+      /* Ultima bara */
+      /* Prima bara */
+      /* Bara din mijloc */
+      /* Ultima bara */ }
+      .meniu-principal .buton-meniu .bara-meniu {
+        --deplasare-y: 0%;
+        display: block;
+        position: absolute;
+        left: 0.5rem;
+        width: calc(100% - 1rem);
+        height: 3px;
+        background-color: var(--culoare-fundal);
+        border-radius: 2px;
+        animation: aparitie-hamburger 0.8s ease both;
+        transition: transform 0.3s ease, opacity 0.3s ease; }
+      .meniu-principal .buton-meniu .bara-meniu:nth-child(1) {
+        top: 0.5rem; }
+      .meniu-principal .buton-meniu .bara-meniu:nth-child(2) {
+        top: 50%;
+        --deplasare-y: -50%; }
+      .meniu-principal .buton-meniu .bara-meniu:nth-child(3) {
+        bottom: 0.5rem; }
+      .meniu-principal .buton-meniu .bara-meniu:nth-child(1) {
+        top: 0.5rem; }
+      .meniu-principal .buton-meniu .bara-meniu:nth-child(2) {
+        top: 50%;
+        transform: translateY(-50%); }
+      .meniu-principal .buton-meniu .bara-meniu:nth-child(3) {
+        bottom: 0.5rem; }
+    .meniu-principal .lista-meniu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: min(20rem, 90vw);
+      padding: 0.5rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.3rem;
+      background-color: var(--culoare-fundal);
+      border: 1px solid var(--culoare-accent);
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 10px var(--culoare-accent);
+      /* Afisarea meniului */
+      /* Optiunile principale */
+      /* Submeniurile pe mobil */
+      /* Deschiderea animata a submeniului */ }
+      .meniu-principal .lista-meniu.meniu-deschis {
+        display: flex; }
+      .meniu-principal .lista-meniu > li {
+        width: 100%; }
+      .meniu-principal .lista-meniu .link-meniu {
+        width: 100%;
+        justify-content: flex-start;
+        background-color: var(--culoare-principala);
+        color: var(--culoare-fundal); }
+        .meniu-principal .lista-meniu .link-meniu::before {
+          display: none; }
+        .meniu-principal .lista-meniu .link-meniu:hover, .meniu-principal .lista-meniu .link-meniu:focus-visible {
+          background-color: var(--culoare-accent);
+          color: var(--culoare-fundal); }
+      .meniu-principal .lista-meniu .submeniu {
+        position: static;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+        transform: rotateX(-90deg);
+        transform-origin: top;
+        opacity: 0;
+        visibility: hidden;
+        max-height: 0;
+        overflow: hidden;
+        transition: transform 0.4s ease, opacity 0.4s ease, max-height 0.4s ease, visibility 0.4s ease; }
+        .meniu-principal .lista-meniu .submeniu a {
+          padding-left: 2rem;
+          background-color: var(--culoare-fundal);
+          color: var(--culoare-text); }
+          .meniu-principal .lista-meniu .submeniu a:hover, .meniu-principal .lista-meniu .submeniu a:focus-visible {
+            background-color: var(--culoare-accent);
+            color: var(--culoare-fundal); }
+      .meniu-principal .lista-meniu > li.submeniu-activ > .submeniu {
+        transform: rotateX(0deg);
+        opacity: 1;
+        visibility: visible;
+        max-height: 20rem; } }
 
 /*# sourceMappingURL=meniu.css.map */

@@ -15,6 +15,28 @@ $culoare-accent: var(--culoare-accent);
     box-sizing: border-box;
 }
 
+
+/* Animatia de aparitie a hamburgerului */
+@keyframes aparitie-hamburger {
+    0% {
+        background-color: $culoare-hover;
+        transform: translateY(var(--deplasare-y)) scaleX(0.2) rotate(-12deg);
+        opacity: 0;
+    }
+
+    50% {
+        background-color: var(--culoare-inchisa);
+        transform: translateY(var(--deplasare-y)) scaleX(1.1) rotate(5deg);
+        opacity: 0.6;
+    }
+
+    100% {
+        background-color: $culoare-text-meniu;
+        transform: translateY(var(--deplasare-y)) scaleX(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
 // Meniul principal
 .meniu-principal {
     position: relative;
@@ -206,7 +228,11 @@ $culoare-accent: var(--culoare-accent);
         border-radius: 0.4rem;
         cursor: pointer;
 
+
         .bara-meniu {
+            --deplasare-y: 0%;
+
+            display: block;
             position: absolute;
 
             left: 0.5rem;
@@ -215,6 +241,8 @@ $culoare-accent: var(--culoare-accent);
 
             background-color: $culoare-text-meniu;
             border-radius: 2px;
+
+            animation: aparitie-hamburger 0.8s ease both;
 
             transition:
                 transform 0.3s ease,
@@ -229,13 +257,14 @@ $culoare-accent: var(--culoare-accent);
         /* Bara din mijloc */
         .bara-meniu:nth-child(2) {
             top: 50%;
-            transform: translateY(-50%);
+            --deplasare-y: -50%;
         }
 
         /* Ultima bara */
         .bara-meniu:nth-child(3) {
             bottom: 0.5rem;
         }
+
     }
 
 
