@@ -489,3 +489,52 @@ figure img {
         gap: 1rem;
     }
 }
+
+
+#formula-reducere {
+    display: block;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.5rem auto;
+    padding: 1rem 1.5rem;
+
+    background-color: #E9EFE9;
+    border: 1px solid var(--culoare-accent);
+    border-left: 0.35rem solid var(--culoare-principala);
+    border-radius: 0.65rem;
+
+    box-shadow: 0 0.2rem 0.5rem rgba(37, 42, 36, 0.12);
+
+    color: var(--culoare-text);
+    font-size: 1.75rem;
+    overflow-x: auto;
+}
+
+/* Simboluri matematice: P si r */
+#formula-reducere mi {
+    color: var(--culoare-principala);
+    font-style: italic;
+    font-weight: 700;
+}
+
+/* Etichetele final si initial */
+#formula-reducere mtext {
+    color: var(--culoare-accent);
+    font-size: 0.65em;
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* Operatori matematici */
+#formula-reducere mo {
+    color: var(--culoare-inchisa);
+    font-weight: 700;
+    padding-inline: 0.12em;
+}
+
+/* Valorile numerice */
+#formula-reducere mn {
+    color: var(--culoare-accent);
+    font-weight: 700;
+}
