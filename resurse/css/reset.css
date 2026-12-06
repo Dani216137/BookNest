@@ -1,0 +1,274 @@
+/* Variabile pentru valorile reutilizabile */
+:root {
+    --reset-spatiu: 1rem;
+    --reset-spatiu-mic: 0.5rem;
+    --reset-indent-lista: 1.5rem;
+
+    --reset-culoare-text: #252A24;
+    --reset-culoare-fundal: #F4F1EA;
+    --reset-culoare-link: #315C45;
+    --reset-culoare-border: #806447;
+}
+
+/* Modelarea dimensiunilor */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Dimensiuni fixe pentru html si body */
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--reset-culoare-text);
+    background-color: var(--reset-culoare-fundal);
+}
+
+/* Resetarea marginilor implicite */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+ul,
+ol,
+dl,
+table {
+    margin: 0;
+}
+
+/* Stilizarea headingurilor */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.25;
+    color: inherit;
+    margin-block-end: var(--reset-spatiu-mic);
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+h4 {
+    font-size: 1.125rem;
+}
+
+h5,
+h6 {
+    font-size: 1rem;
+}
+
+/* Spatierea elementelor de continut */
+p,
+figure,
+blockquote,
+table,
+dl,
+details {
+    margin-block-end: var(--reset-spatiu);
+}
+
+/* Liste */
+ul,
+ol {
+    padding-inline-start: var(--reset-indent-lista);
+    margin-block-end: var(--reset-spatiu);
+    list-style-position: outside;
+}
+
+ul {
+    list-style-type: disc;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+ul ul {
+    list-style-type: circle;
+}
+
+ul ul ul {
+    list-style-type: square;
+}
+
+ol ol {
+    list-style-type: lower-alpha;
+}
+
+li {
+    margin-block: 0.25rem;
+}
+
+/* Definitii */
+dt {
+    font-weight: 700;
+}
+
+dd {
+    margin-inline-start: var(--reset-indent-lista);
+    margin-block-end: var(--reset-spatiu-mic);
+}
+
+/* Stilurile textului */
+b,
+strong,
+th {
+    font-weight: 700;
+    font-style: normal;
+}
+
+i,
+em,
+cite,
+dfn {
+    font-style: italic;
+}
+
+address {
+    font-style: normal;
+}
+
+s,
+del {
+    text-decoration: line-through;
+}
+
+ins {
+    text-decoration: underline;
+}
+
+small {
+    font-size: 0.875em;
+}
+
+sub,
+sup {
+    position: relative;
+    font-size: 0.75em;
+    line-height: 0;
+    vertical-align: baseline;
+}
+
+sup {
+    top: -0.5em;
+}
+
+sub {
+    bottom: -0.25em;
+}
+
+/* Linkuri */
+a {
+    color: var(--reset-culoare-link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+    outline: 0.125rem solid var(--reset-culoare-link);
+    outline-offset: 0.2rem;
+}
+
+/* Tabele */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: inherit;
+    background-color: transparent;
+}
+
+caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 0.9em;
+    margin-block-end: var(--reset-spatiu-mic);
+}
+
+th,
+td {
+    padding: 0.4em 0.6em;
+    border: 0.0625rem solid var(--reset-culoare-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+thead,
+tfoot {
+    background-color: transparent;
+}
+
+/* Elemente media */
+img,
+picture,
+video,
+canvas,
+svg,
+iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+/* Elemente interactive */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* Separator */
+hr {
+    border: 0;
+    border-top: 0.0625rem solid var(--reset-culoare-border);
+    margin-block: 1.5rem;
+}
+
+/* Cod sursa */
+code,
+pre {
+    font-family: monospace;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
