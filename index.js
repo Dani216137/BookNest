@@ -1,5 +1,13 @@
 const express = require("express");
 
+console.log("Directorul fisierului (__dirname):", __dirname);
+
+console.log("Calea fisierului (__filename):", __filename);
+
+console.log("Directorul curent de lucru (process.cwd()):", process.cwd());
+
+console.log("Sunt __dirname si process.cwd() identice?", __dirname === process.cwd());
+
 const app = express();
 
 const PORT = 8080;
