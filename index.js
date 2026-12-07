@@ -1,5 +1,7 @@
 const express = require("express");
 
+const path = require("path");
+
 console.log("Directorul fisierului (__dirname):", __dirname);
 console.log("Calea fisierului (__filename):", __filename);
 console.log("Directorul curent de lucru (process.cwd()):", process.cwd());
@@ -8,6 +10,7 @@ console.log("Sunt __dirname si process.cwd() identice?", __dirname === process.c
 const app = express();
 
 app.set("view engine", "ejs");
+app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
 const PORT = 8080;
 
