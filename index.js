@@ -12,6 +12,10 @@ const app = express();
 app.set("view engine", "ejs");
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
+
+app.get(["/", "/index", "/home"], (req, res) => {
+    res.render("pagini/index");
+});
 const PORT = 8080;
 
 app.listen(PORT, () => {
