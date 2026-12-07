@@ -1,0 +1,94 @@
+<header>
+        <hgroup>
+            <h1>BookNest - Librarie online</h1>
+            <p>Descopera carti pentru toate gusturile</p>
+        </hgroup>
+
+
+        <nav class="meniu-principal">
+
+            <!-- Buton hamburger pentru mobil -->
+            <button class="buton-meniu"
+                    type="button"
+                    aria-label="Deschide meniul"
+                    aria-expanded="false"
+                    aria-controls="lista-meniu">
+
+                <span class="bara-meniu"></span>
+                <span class="bara-meniu"></span>
+                <span class="bara-meniu"></span>
+
+            </button>
+
+            <ul class="lista-meniu" id="lista-meniu">
+
+                <!-- Acasa: submenu cu sectiuni din pagina -->
+                <li class="item-meniu">
+
+                    <a href="/" class="link-meniu">
+                        <i class="fa-solid fa-house" aria-hidden="true"></i>
+                        <span>Acasa</span>
+                    </a>
+
+                    <ul class="submeniu">
+
+                        <li>
+                            <a href="#prezentare">Prezentare</a>
+                        </li>
+
+                        <li>
+                            <a href="#categorii">Categorii de carti</a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- Catalog: submenu cu pagini viitoare -->
+                <li class="item-meniu">
+
+                    <a href="/catalog" class="link-meniu">
+                        <i class="fa-solid fa-book" aria-hidden="true"></i>
+                        <span>Catalog</span>
+                    </a>
+
+                    <ul class="submeniu">
+
+                        <li>
+                            <a href="/catalog/beletristica">Beletristica</a>
+                        </li>
+
+                        <li>
+                            <a href="/catalog/copii">Carti pentru copii</a>
+                        </li>
+
+                        <li>
+                            <a href="/catalog/educationale">Carti educationale</a>
+                        </li>
+
+                        <li>
+                            <a href="/catalog/non-fictiune">Non-fictiune</a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                    <li class="item-meniu">
+                        <a href="/despre-noi" class="link-meniu">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>Despre noi</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/contact" class="link-meniu">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span>Contact</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+    </header>

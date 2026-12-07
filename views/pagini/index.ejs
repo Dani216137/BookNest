@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head")%>
+    <title>Booknest-Librarie Online</title>
+</head>
+
+
+<body id="inceput" >
+    <%- include ("../fragmente/header")%>
+    <main>
+        <section id="prezentare" class="zona1">
+            <h2>
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                Descopera lumea cartilor
+            </h2>
+
+            <p>
+                <b>BookNest</b> este o <b>librarie online</b>
+                dedicata celor care iubesc <b>cartile</b>.
+            </p>
+            <h3>Ascultă prezentarea BookNest</h3>
+
+            <audio controls preload="none">
+                <source
+                    src="resurse/audio/prezentare-booknest.mp3"
+                    type="audio/mpeg">
+
+                <source
+                    src="resurse/audio/prezentare-booknest.ogg"
+                    type="audio/ogg">
+
+                Browserul nu suporta redarea fisierului audio.
+            </audio>
+           <figure>
+                <a href="resurse/images/carte-desktop.jpg">
+                    <picture>
+                        <source media="(max-width: 600px)"
+                                srcset="resurse/images/carte-mobil.jpg">
+
+                        <source media="(max-width: 1024px)"
+                                srcset="resurse/images/carte-tableta.jpg">
+
+                        <img src="resurse/images/carte-desktop.jpg"
+                            alt="Carti colorate si o carte deschisa"
+                            title="Cartile BookNest">
+                    </picture>
+                </a>
+
+                <figcaption>
+                    Descopera colectia de carti BookNest.
+                </figcaption>
+            </figure>
+
+        </section>
+
+        <section id="carti-recomandate" class="zona2">
+            <h2>
+                <i class="fa-solid fa-bookmark fa-bounce" aria-hidden="true"></i>
+                Carti recomandate
+            </h2>
+            <div class="container-tabel">
+                <table>
+                    <caption>O selectie de carti recomandate de BookNest</caption>
+
+                    <thead>
+                        <tr>
+                            <th>Carte</th>
+                            <th>Autor</th>
+                            <th>Categorie</th>
+                            <th>Numar pagini</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Enigma Otiliei</td>
+                            <td>George Calinescu</td>
+                            <td>Beletristica</td>
+                            <td>320</td>
+                        </tr>
+
+                        <tr>
+                            <td>Baltagul</td>
+                            <td>Mihail Sadoveanu</td>
+                            <td>Beletristica</td>
+                            <td>192</td>
+                        </tr>
+
+                        <tr>
+                            <td>Micul Print</td>
+                            <td>Antoine de Saint-Exupery</td>
+                            <td>Carti pentru copii</td>
+                            <td>112</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <ruby>
+                                    Sapiens
+                                    <rp>(</rp>
+                                    <rt>sei-pi-ănz</rt>
+                                    <rp>)</rp>
+                                </ruby>
+                            </td>
+                            <td>Yuval Noah Harari</td>
+                            <td>Non-fictiune</td>
+                            <td>496</td>
+                        </tr>
+
+                        <tr>
+                            <td>Matematica pentru toti</td>
+                            <td>Autor demonstrativ</td>
+                            <td>Carti educationale</td>
+                            <td>180</td>
+                        </tr>
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Total carti prezentate</td>
+                            <td>5</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+        <section id="calendar-evenimente" class="zona3">
+            <h2>Calendar de evenimente</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+
+        <section id="anunturi" class="zona4">
+            <h2>Anunturi</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+
+        <section id="utilizatori-online" class="zona5">
+            <h2>Utilizatori online</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+
+        <section id="date-utilizator" class="zona6">
+            <h2>Date despre utilizator si statistici</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+
+        <section id="informatii-server" class="zona7">
+            <h2>Date despre site si server</h2>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </section>
+        <div class="zona8">
+           <section id="categorii">
+            <h3>Categorii de carti</h3>
+            <dl>
+                <dt>Beletristica</dt>
+                <dd>Romane, povesti de tip <i>thriller</i> si carti <i>fantasy</i>.</dd>
+
+                <dt>Carti pentru copii</dt>
+                <dd>Povesti si carti ilustrate pentru cei mici.</dd>
+
+                <dt>Carti educationale</dt>
+                <dd>Carti de informatica, matematica si alte domenii.</dd>
+
+                <dt>Non-fictiune</dt>
+                <dd>Carti de istorie, biografii si dezvoltare personala.</dd>
+            </dl>
+            <p>
+                Fiecare carte poate fi identificata prin codul
+                <abbr title="International Standard Book Number">ISBN</abbr>.
+            </p>
+           </section>
+        <section id="evenimente">
+            <h2>Evenimente BookNest</h2>
+
+             <ul>
+                <li>
+                    <time datetime="2026-12-17T17:00">17 decembrie 2026, ora 17:00</time>
+                    <b>Recomandari de iarna</b>: descopera carti potrivite pentru vacanta de iarna.
+                </li>
+
+                <li>
+                    <time datetime="2027-01-10T12:00">10 ianuarie 2027, ora 12:00</time>
+                    <b>Saptamana cartilor pentru copii</b>: prezentam povesti si carti ilustrate.
+                </li>
+
+                <li>
+                    <time datetime="2027-01-20T18:00">20 ianuarie 2027, ora 18:00</time>
+                    <b>Clubul de lectura BookNest</b>: discutam despre cartile preferate.
+                </li>
+             </ul>
+        </section>
+        <section id="linkuri-utile">
+            <h2>Linkuri utile</h2>
+
+            <p>
+                Poti descoperi mai multe carti pe
+                <a href="https://carturesti.ro/"
+                target="_blank"
+                rel="noopener noreferrer">
+                    Carturesti
+                </a>.
+            </p>
+            <p>
+                Mai multe informatii despre istoria cartilor:
+                <a href="https://en.wikipedia.org/wiki/Book#History">
+                    https://en.wikipedia.org/wiki/Book<wbr>#History
+                </a>
+            </p>
+            <p>
+                <a href="resurse/images/carte-desktop.jpg"
+                download="BookNest-coperta.jpg">
+                    Descarca imaginea BookNest
+                </a>
+            </p>
+        </section>
+        <section id="videoclipuri">
+            <h2>Videoclipuri despre carti</h2>
+
+            <div class="container-iframe">
+
+                <div class="taburi-iframe">
+
+                    <a href="https://www.youtube.com/embed/9mnNkdbeIXc"
+                    target="videoBookNest">
+                        Trailer PAWS
+                    </a>
+
+                    <a href="https://www.youtube.com/embed/by_o10yv_IU"
+                    target="videoBookNest">
+                        Cum se realizeaza un book trailer
+                    </a>
+
+                    <a href="https://www.youtube.com/embed/v3JN0W8HOro"
+                    target="videoBookNest" class="tab-activ">
+                        Trailer KATABASIS
+                    </a>
+
+                </div>
+
+                <iframe
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    name="videoBookNest"
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/v3JN0W8HOro"
+                    title="Videoclipuri despre carti BookNest"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+            <h3>Playlist video BookNest</h3>
+
+            <iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/9mnNkdbeIXc?playlist=by_o10yv_IU,v3JN0W8HOro&autoplay=1&controls=1&loop=1"
+                title="Playlist automat BookNest"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </section>
+        <section id="intrebari-frecvente">
+            <h2>Intrebari frecvente</h2>
+
+            <details>
+                <summary>Ce este BookNest?</summary>
+                <p>BookNest este o librarie online unde poti descoperi carti din mai multe categorii.</p>
+            </details>
+
+            <details>
+                <summary>Ce categorii de carti gasesc pe site?</summary>
+                <p>Gasesti beletristica, non-fictiune, carti pentru copii si carti educationale.</p>
+            </details>
+
+            <details>
+                <summary>Ce informatii gasesc despre o carte?</summary>
+                <p>Poti consulta titlul, autorul, editura, descrierea si numarul de pagini.</p>
+            </details>
+        </section>
+        <section id="statistici">
+            <h2>Statistici BookNest</h2>
+
+            <p>
+                Exemplare disponibile in stoc:
+                <meter min="0" max="30"
+                    low="8" high="24"
+                    optimum="30" value="4">
+                    4 din 30
+                </meter>
+            </p>
+
+            <p>
+                Carti adaugate in catalog:
+                <meter min="0" max="30"
+                    low="5" high="24"
+                    optimum="30" value="27">
+                    27 din 30
+                </meter>
+            </p>
+            <h3>Calculul pretului redus</h3>
+
+            <p>
+                Pretul final al unei carti dupa aplicarea unei reduceri
+                procentuale se calculeaza folosind formula:
+            </p>
+
+            <math id="formula-reducere"
+                xmlns="http://www.w3.org/1998/Math/MathML"
+                display="block">
+                <mrow>
+                    <msub>
+                        <mi>P</mi>
+                        <mtext>final</mtext>
+                    </msub>
+
+                    <mo>=</mo>
+
+                    <msub>
+                        <mi>P</mi>
+                        <mtext>initial</mtext>
+                    </msub>
+
+                    <mo>&#x22C5;</mo>
+
+                    <mo>(</mo>
+                        <mn>1</mn>
+                        <mo>-</mo>
+                        <mfrac>
+                            <mi>r</mi>
+                            <mn>100</mn>
+                        </mfrac>
+                    <mo>)</mo>
+                </mrow>
+            </math>
+
+            <p>
+                <var>P initial</var> reprezinta pretul initial al cartii,
+                iar <var>r</var> reprezinta reducerea procentuala.
+            </p>
+
+            <p>
+                Exemplu: pentru o carte de 100 lei si o reducere de 20%,
+                pretul final va fi 80 lei.
+            </p>
+        </section>
+        <section id="prezentare-proiect">
+            <h2>Prezentarea proiectului</h2>
+
+            <p>
+                Consulta documentul de prezentare al proiectului BookNest.
+            </p>
+
+            <object
+                data="Prezentare.pdf"
+                type="application/pdf"
+                width="100%"
+                height="600">
+                <p>
+                    Browserul nu poate afisa PDF-ul.
+                    <a href="Prezentare.pdf">Descarca prezentarea</a>.
+                </p>
+            </object>
+        </section>
+        <section id="harta-imagine">
+            <h2>Navigare vizuala BookNest</h2>
+
+            <p>
+                Selecteaza o zona din imagine pentru a explora BookNest.
+            </p>
+
+            <div style="max-width: 100%; overflow-x: auto;">
+                <img
+                    src="resurse/images/carte-desktop.jpg"
+                    alt="Imagine cu o carte deschisa si un teanc de carti"
+                    width="600"
+                    height="400"
+                    usemap="#harta-booknest">
+
+            </div>
+
+            <map name="harta-booknest" id="harta-booknest">
+
+                <!-- Zona cartii deschise -->
+                <area
+                    shape="rect"
+                    coords="160,10,380,130"
+                    href="#carti-recomandate"
+                    alt="Vezi cartile recomandate"
+                    title="Carti recomandate">
+
+                <!-- Zona teancului de carti -->
+                <area
+                    shape="rect"
+                    coords="125,130,485,385"
+                    href="#categorii"
+                    alt="Vezi categoriile de carti"
+                    title="Categorii de carti">
+
+            </map>
+        </section>
+        </div>
+    </main>
+
+    <%- include("../fragmente/footer")%>
+    <script>
+    const linkuriTaburi = document.querySelectorAll(".taburi-iframe a");
+
+    linkuriTaburi.forEach(function(link) {
+        link.addEventListener("click", function() {
+
+            linkuriTaburi.forEach(function(tab) {
+                tab.classList.remove("tab-activ");
+            });
+
+            this.classList.add("tab-activ");
+        });
+    });
+    // Meniu hamburger
+    const butonMeniu = document.querySelector(".buton-meniu");
+    const listaMeniu = document.querySelector(".lista-meniu");
+
+    butonMeniu.addEventListener("click", function() {
+
+        const meniuEsteDeschis =
+            listaMeniu.classList.toggle("meniu-deschis");
+
+        butonMeniu.setAttribute(
+            "aria-expanded",
+            meniuEsteDeschis
+        );
+
+        butonMeniu.setAttribute(
+            "aria-label",
+            meniuEsteDeschis ? "Inchide meniul" : "Deschide meniul"
+        );
+
+    });
+
+// Submeniuri pentru dispozitive mobile
+const elementeCuSubmeniu = document.querySelectorAll(
+    ".item-meniu"
+);
+
+elementeCuSubmeniu.forEach(function(element) {
+
+    const linkPrincipal = element.querySelector(
+        ":scope > .link-meniu"
+    );
+
+    const submeniu = element.querySelector(
+        ":scope > .submeniu"
+    );
+
+    if (!submeniu) {
+        return;
+    }
+
+    linkPrincipal.setAttribute("aria-expanded", "false");
+
+    linkPrincipal.addEventListener("click", function(event) {
+
+        if (window.matchMedia("(max-width: 600px)").matches) {
+
+            event.preventDefault();
+
+            const eraDeschis = element.classList.contains(
+                "submeniu-activ"
+            );
+
+            // Inchidem celelalte submeniuri
+            elementeCuSubmeniu.forEach(function(altElement) {
+
+                altElement.classList.remove("submeniu-activ");
+
+                const altLink = altElement.querySelector(
+                    ":scope > .link-meniu"
+                );
+
+                if (altLink) {
+                    altLink.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            // Deschidem submeniul selectat
+            if (!eraDeschis) {
+                element.classList.add("submeniu-activ");
+                linkPrincipal.setAttribute("aria-expanded", "true");
+            }
+        }
+    });
+});
+
+</script>
+</body>
+
+</html>
