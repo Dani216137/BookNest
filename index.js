@@ -16,6 +16,13 @@ app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 app.get(["/", "/index", "/home"], (req, res) => {
     res.render("pagini/index");
 });
+
+app.get("/*", (req, res) => {
+    const numePagina = req.params[0];
+
+    res.render(`pagini/${numePagina}`);
+});
+
 const PORT = 8080;
 
 app.listen(PORT, () => {
