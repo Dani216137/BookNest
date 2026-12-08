@@ -17,10 +17,28 @@ app.get(["/", "/index", "/home"], (req, res) => {
     res.render("pagini/index");
 });
 
+
 app.get("/*", (req, res) => {
     const numePagina = req.params[0];
 
-    res.render(`pagini/${numePagina}`);
+    res.render(`pagini/${numePagina}`, function(eroare, rezultatRandare) {
+
+        if (eroare) {
+
+            if (eroare.message.startsWith("Failed to lookup view")) {
+                res.status(404).send("Pagina solicitata nu exista.");
+            }
+            else {
+                console.error(eroare);
+                res.status(500).send("A aparut o eroare la generarea paginii.");
+            }
+
+        }
+        else {
+            res.send(rezultatRandare);
+        }
+
+    });
 });
 
 const PORT = 8080;
