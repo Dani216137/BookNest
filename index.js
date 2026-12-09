@@ -9,6 +9,39 @@ console.log("Sunt __dirname si process.cwd() identice?", __dirname === process.c
 
 const app = express();
 
+const fs = require("fs");
+
+let obGlobal = {
+    obErori: null
+};
+
+function initErori() {
+    const continutFisier = fs.readFileSync(
+        path.join(__dirname, "erori.json"),
+        "utf8"
+    );
+
+
+    const dateErori = JSON.parse(continutFisier);
+    const caleAbsolutaBaza = path.join(__dirname, dateErori.cale_baza);
+
+    dateErori.cale_baza = caleAbsolutaBaza;
+
+    dateErori.eroare_default.imagine = path.join(
+        caleAbsolutaBaza,
+        dateErori.eroare_default.imagine
+    );
+
+    dateErori.info_erori.forEach((eroare) => {
+        eroare.imagine = path.join(caleAbsolutaBaza, eroare.imagine);
+    });
+
+    obGlobal.obErori = dateErori;
+}
+
+initErori();
+
+
 app.set("view engine", "ejs");
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
@@ -46,3 +79,4 @@ const PORT = 8080;
 app.listen(PORT, () => {
     console.log(`Functioneaza`);
 });
+
