@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head") %>
+    <title>BookNest - <%= locals.titlu %></title>
+</head>
+
+<body id="inceput">
+
+    <%- include("../fragmente/header") %>
+
+    <main>
+        <section class="pagina-eroare">
+
+            <h1><%= locals.titlu %></h1>
+
+            <p><%= locals.text %></p>
+
+            <img
+                src="<%= locals.imagine %>"
+                alt="Imagine ilustrativa pentru eroare">
+
+            <p>
+                <a href="/">Intoarce-te la pagina principala</a>
+            </p>
+
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+
+</body>
+</html>
