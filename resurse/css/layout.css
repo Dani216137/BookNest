@@ -1,0 +1,108 @@
+.pagina-eroare {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    margin: 2rem 0;
+    padding: 2rem;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.pagina-eroare img {
+    display: block;
+    width: 85%;
+    max-width: 1100px;
+    height: auto;
+    margin: 2rem auto;
+}
+
+.container-pagina {
+    grid-column: 1 / -1;
+    width: 90%;
+    max-width: 1200px;
+    justify-self: center;
+    margin: 2rem auto;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+/* Pagina Despre noi */
+
+.despre-intro {
+    max-width: 850px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.despre-eticheta {
+    color: var(--culoare-accent);
+    font-weight: 700;
+    letter-spacing: 0.15rem;
+    font-size: 0.85rem;
+}
+
+.despre-intro h1 {
+    margin-bottom: 1rem;
+}
+
+.despre-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.despre-card {
+    padding: 1.5rem;
+    background-color: #ebe8df;
+    border: 1px solid var(--culoare-accent);
+    border-radius: 0.75rem;
+}
+
+.despre-card h2 {
+    margin-top: 0;
+    color: var(--culoare-principala);
+}
+
+.despre-valori {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-left: 4px solid var(--culoare-principala);
+    background-color: #ebe8df;
+}
+
+.despre-valori ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+}
+
+.despre-valori li strong {
+    color: var(--culoare-principala);
+}
+
+.despre-cta {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.despre-cta a {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+    text-decoration: none;
+    border-radius: 0.5rem;
+}
+
+.despre-cta a:hover {
+    background-color: var(--culoare-inchisa);
+}
+
+/* Responsive */
+@media screen and (max-width: 700px) {
+    .despre-grid,
+    .despre-valori ul {
+        grid-template-columns: 1fr;
+    }
+}
