@@ -124,6 +124,9 @@ app.get(["/", "/index", "/home"], (req, res) => {
     });
 });
 
+app.get("/favicon.ico", (req, res) => {
+    res.sendFile(path.join(__dirname, "resurse", "ico", "favicon.ico"));
+});
 
 app.get("/*", (req, res) => {
     const numePagina = req.params[0];
