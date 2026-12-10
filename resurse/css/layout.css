@@ -106,3 +106,34 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Videoo cerinta individuala*/
+
+.container-video {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.video-booknest {
+    display: block;
+    width: 85%;
+    min-width: 320px;
+    max-width: 960px;
+    height: auto;
+    margin: 1.5rem auto;
+}
+/* Subtitrare video*/
+.video-booknest::cue {
+    color: white;
+    background-color: transparent;
+    text-shadow: 2px 2px 3px black;
+}
+
+/* Adaptare pentru ecrane mici */
+@media screen and (max-width: 480px) {
+    .video-booknest {
+        width: 100%;
+        min-width: 0;
+    }
+}
