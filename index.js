@@ -81,6 +81,29 @@ initErori();
 
 
 app.set("view engine", "ejs");
+app.use("/resurse", (req, res, next) => {
+
+    const caleResurse = path.join(__dirname, "resurse");
+
+    const caleSolicitata = path.resolve(caleResurse, "." + req.path);
+
+    const esteInResurse =
+        caleSolicitata === caleResurse ||
+        caleSolicitata.startsWith(caleResurse + path.sep);
+
+    if (!esteInResurse) {
+        return next();
+    }
+
+    fs.stat(caleSolicitata, (eroare, dateFisier) => {
+
+        if (!eroare && dateFisier.isDirectory()) {
+            return afisareEroare(res, 403);
+        }
+
+        next();
+    });
+});
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
 
