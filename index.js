@@ -85,7 +85,9 @@ app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
 
 app.get(["/", "/index", "/home"], (req, res) => {
-    res.render("pagini/index");
+    res.render("pagini/index", {
+        ipUtilizator: req.ip.replace(/^::ffff:/, "")
+    });
 });
 
 
