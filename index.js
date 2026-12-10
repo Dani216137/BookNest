@@ -39,6 +39,44 @@ function initErori() {
     obGlobal.obErori = dateErori;
 }
 
+function afisareEroare(res, identificator, titlu, text, imagine) {
+
+    let eroareSelectata;
+
+    if (identificator !== undefined && identificator !== null) {
+        eroareSelectata = obGlobal.obErori.info_erori.find(
+            (eroare) => eroare.identificator === identificator
+        );
+    }
+
+
+    if (!eroareSelectata) {
+        eroareSelectata = obGlobal.obErori.eroare_default;
+    }
+
+    const imagineURL = imagine !== undefined
+        ? imagine
+        : "/" + path.relative(__dirname, eroareSelectata.imagine)
+            .split(path.sep)
+            .join("/");
+
+    let codStatus = 200;
+
+    if (identificator !== undefined &&
+        identificator !== null &&
+        obGlobal.obErori.info_erori.includes(eroareSelectata) &&
+        eroareSelectata.status === true) {
+
+        codStatus = identificator;
+    }
+
+    res.status(codStatus).render("pagini/eroare", {
+        titlu: titlu !== undefined ? titlu : eroareSelectata.titlu,
+        text: text !== undefined ? text : eroareSelectata.text,
+        imagine: imagineURL
+    });
+}
+
 initErori();
 
 
@@ -59,11 +97,11 @@ app.get("/*", (req, res) => {
         if (eroare) {
 
             if (eroare.message.startsWith("Failed to lookup view")) {
-                res.status(404).send("Pagina solicitata nu exista.");
+                afisareEroare(res, 404);
             }
             else {
                 console.error(eroare);
-                res.status(500).send("A aparut o eroare la generarea paginii.");
+                afisareEroare(res);
             }
 
         }
