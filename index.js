@@ -130,11 +130,8 @@ app.get("/favicon.ico", (req, res) => {
 
 app.get("/*", (req, res) => {
     const numePagina = req.params[0];
-
     res.render(`pagini/${numePagina}`, function(eroare, rezultatRandare) {
-
         if (eroare) {
-
             if (eroare.message.startsWith("Failed to lookup view")) {
                 afisareEroare(res, 404);
             }
@@ -142,7 +139,6 @@ app.get("/*", (req, res) => {
                 console.error(eroare);
                 afisareEroare(res);
             }
-
         }
         else {
             res.send(rezultatRandare);
@@ -152,6 +148,19 @@ app.get("/*", (req, res) => {
 });
 
 const PORT = 8080;
+
+const vect_foldere = ["temp", "logs", "backup", "fisiere_uploadate"];
+
+for (const numeFolder of vect_foldere) {
+    const caleFolder = path.join(__dirname, numeFolder);
+    if (!fs.existsSync(caleFolder)) {
+        fs.mkdirSync(caleFolder);
+        console.log(`Folder creat: ${numeFolder}`);
+    }
+    else {
+        console.log(`Folderul exista deja: ${numeFolder}`);
+    }
+}
 
 app.listen(PORT, () => {
     console.log(`Functioneaza`);
