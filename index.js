@@ -81,6 +81,17 @@ initErori();
 
 
 app.set("view engine", "ejs");
+
+app.use((req, res, next) => {
+
+    const extensieFisier = path.extname(req.path).toLowerCase();
+
+    if (extensieFisier === ".ejs") {
+        return afisareEroare(res, 400);
+    }
+
+    next();
+});
 app.use("/resurse", (req, res, next) => {
 
     const caleResurse = path.join(__dirname, "resurse");
