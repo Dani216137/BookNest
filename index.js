@@ -15,6 +15,190 @@ let obGlobal = {
     obErori: null
 };
 
+function verificaDateErori() {
+
+    const caleFisierErori = path.join(__dirname, "erori.json");
+
+    if (!fs.existsSync(caleFisierErori)) {
+        console.error("[ERORI] Fisierul erori.json nu exista!");
+        console.error("[ERORI] Creeaza fisierul in radacina proiectului.");
+        process.exit(1);
+    }
+
+    let dateErori;
+
+    try {
+        const continutFisier = fs.readFileSync(caleFisierErori, "utf8");
+        dateErori = JSON.parse(continutFisier);
+    }
+    catch (eroare) {
+        console.error("[ERORI] Fisierul erori.json nu contine JSON valid.");
+        console.error("[ERORI] Detalii:", eroare.message);
+        process.exit(1);
+    }
+
+    let probleme = [];
+
+    if (
+        dateErori === null ||
+        typeof dateErori !== "object" ||
+        Array.isArray(dateErori)
+    ) {
+        console.error("[ERORI] Continutul JSON trebuie sa fie un obiect.");
+        process.exit(1);
+    }
+    const proprietatiNecesare = [
+        "info_erori",
+        "cale_baza",
+        "eroare_default"
+    ];
+
+    proprietatiNecesare.forEach((proprietate) => {
+        if (!Object.prototype.hasOwnProperty.call(dateErori, proprietate)) {
+            probleme.push(`Lipseste proprietatea "${proprietate}".`);
+        }
+    });
+
+    if (probleme.length > 0) {
+        probleme.forEach(problema => console.error("[ERORI]", problema));
+        process.exit(1);
+    }
+
+    if (!Array.isArray(dateErori.info_erori)) {
+        probleme.push('Proprietatea "info_erori" trebuie sa fie un vector.');
+    }
+
+    if (
+        typeof dateErori.cale_baza !== "string" ||
+        dateErori.cale_baza.trim() === ""
+    ) {
+        probleme.push('Proprietatea "cale_baza" trebuie sa contina o cale valida.');
+    }
+
+    if (
+        dateErori.eroare_default === null ||
+        typeof dateErori.eroare_default !== "object" ||
+        Array.isArray(dateErori.eroare_default)
+    ) {
+        probleme.push('Proprietatea "eroare_default" trebuie sa fie un obiect.');
+    }
+
+    if (probleme.length > 0) {
+        probleme.forEach(problema => console.error("[ERORI]", problema));
+        process.exit(1);
+    }
+
+    const proprietatiDefault = ["titlu", "text", "imagine"];
+
+    proprietatiDefault.forEach((proprietate) => {
+        if (
+            !Object.prototype.hasOwnProperty.call(dateErori.eroare_default, proprietate) ||
+            typeof dateErori.eroare_default[proprietate] !== "string" ||
+            dateErori.eroare_default[proprietate].trim() === ""
+        ) {
+            probleme.push(
+                `Proprietatea "${proprietate}" lipseste sau este invalida in eroare_default.`
+            );
+        }
+    });
+
+    if (probleme.length > 0) {
+        probleme.forEach(problema => console.error("[ERORI]", problema));
+        process.exit(1);
+    }
+
+    const caleAbsolutaBaza = path.resolve(__dirname, dateErori.cale_baza);
+
+    let folderValid = false;
+
+    try {
+        folderValid = fs.statSync(caleAbsolutaBaza).isDirectory();
+    }
+    catch (eroare) {
+        folderValid = false;
+    }
+
+    if (!folderValid) {
+        console.error(
+            `[ERORI] Folderul imaginilor nu exista sau nu este director: ${caleAbsolutaBaza}`
+        );
+        process.exit(1);
+    }
+
+    const imaginiDeVerificat = [
+        {
+            nume: "eroarea implicita",
+            imagine: dateErori.eroare_default.imagine
+        }
+    ];
+
+    dateErori.info_erori.forEach((eroare, index) => {
+
+        if (
+            eroare === null ||
+            typeof eroare !== "object" ||
+            Array.isArray(eroare)
+        ) {
+            probleme.push(`Elementul de la pozitia ${index} din info_erori nu este un obiect valid.`);
+            return;
+        }
+
+        imaginiDeVerificat.push({
+            nume: `eroarea de la pozitia ${index} (ID: ${eroare.identificator})`,
+            imagine: eroare.imagine
+        });
+    });
+
+    const imaginiFolosite = new Map();
+
+    imaginiDeVerificat.forEach((eroare) => {
+
+        if (
+            typeof eroare.imagine !== "string" ||
+            eroare.imagine.trim() === ""
+        ) {
+            probleme.push(`Imaginea pentru ${eroare.nume} lipseste sau este invalida.`);
+            return;
+        }
+
+        const caleImagine = path.resolve(caleAbsolutaBaza, eroare.imagine);
+
+        if (
+            !caleImagine.startsWith(caleAbsolutaBaza + path.sep)
+        ) {
+            probleme.push(`Calea imaginii pentru ${eroare.nume} iese din folderul cale_baza.`);
+            return;
+        }
+
+        if (imaginiFolosite.has(caleImagine)) {
+            probleme.push(
+                `Imagine duplicata: ${caleImagine} este folosita pentru ${imaginiFolosite.get(caleImagine)} si ${eroare.nume}.`
+            );
+        }
+        else {
+            imaginiFolosite.set(caleImagine, eroare.nume);
+        }
+
+        try {
+            if (!fs.statSync(caleImagine).isFile()) {
+                probleme.push(`Imaginea pentru ${eroare.nume} nu este un fisier: ${caleImagine}`);
+            }
+        }
+        catch (eroareFs) {
+            probleme.push(`Imaginea pentru ${eroare.nume} nu exista: ${caleImagine}`);
+        }
+    });
+
+
+    if (probleme.length > 0) {
+        probleme.forEach(problema => console.error("[ERORI]", problema));
+        console.error("[ERORI] Corecteaza problemele din erori.json si reporneste serverul.");
+        process.exit(1);
+    }
+
+    console.log("Fisierul erori.json a fost verificat cu succes!");
+}
+
 function initErori() {
     const continutFisier = fs.readFileSync(
         path.join(__dirname, "erori.json"),
@@ -76,7 +260,7 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
         imagine: imagineURL
     });
 }
-
+verificaDateErori();
 initErori();
 
 
