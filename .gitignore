@@ -1,0 +1,18 @@
+# Dependinte
+node_modules/
+
+# Variabile de mediu si parole
+.env
+.env.*
+
+# Fisiere temporare si loguri
+temp/
+logs/
+backup/
+
+# Fisiere generate de aplicatie
+fisiere_uploadate/
+
+# Sistem de operare
+.DS_Store
+Thumbs.db
