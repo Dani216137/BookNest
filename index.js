@@ -15,6 +15,139 @@ let obGlobal = {
     obErori: null
 };
 
+
+function verificaProprietatiDuplicate(textJSON) {
+
+    const duplicate = [];
+    let pozitie = 0;
+
+    function ignoraSpatii() {
+        while (pozitie < textJSON.length && /\s/.test(textJSON[pozitie])) {
+            pozitie++;
+        }
+    }
+
+    function citesteString() {
+        const inceput = pozitie;
+        pozitie++;
+
+        while (pozitie < textJSON.length) {
+
+            if (textJSON[pozitie] === "\\") {
+                pozitie += 2;
+                continue;
+            }
+
+            if (textJSON[pozitie] === '"') {
+                pozitie++;
+                return JSON.parse(textJSON.slice(inceput, pozitie));
+            }
+
+            pozitie++;
+        }
+    }
+
+    function citesteObiect(cale) {
+        pozitie++;
+        ignoraSpatii();
+
+        const proprietati = new Set();
+
+        if (textJSON[pozitie] === "}") {
+            pozitie++;
+            return;
+        }
+
+        while (pozitie < textJSON.length) {
+            ignoraSpatii();
+
+            const cheie = citesteString();
+            const caleCheie = `${cale}.${cheie}`;
+
+            if (proprietati.has(cheie)) {
+                duplicate.push(caleCheie);
+            }
+            else {
+                proprietati.add(cheie);
+            }
+
+            ignoraSpatii();
+            pozitie++;
+
+            citesteValoare(caleCheie);
+
+            ignoraSpatii();
+
+            if (textJSON[pozitie] === ",") {
+                pozitie++;
+                continue;
+            }
+
+            if (textJSON[pozitie] === "}") {
+                pozitie++;
+                break;
+            }
+        }
+    }
+
+    function citesteVector(cale) {
+        pozitie++;
+        ignoraSpatii();
+
+        if (textJSON[pozitie] === "]") {
+            pozitie++;
+            return;
+        }
+
+        let index = 0;
+
+        while (pozitie < textJSON.length) {
+            citesteValoare(`${cale}[${index}]`);
+            index++;
+
+            ignoraSpatii();
+
+            if (textJSON[pozitie] === ",") {
+                pozitie++;
+                continue;
+            }
+
+            if (textJSON[pozitie] === "]") {
+                pozitie++;
+                break;
+            }
+        }
+    }
+
+    function citesteValoare(cale) {
+        ignoraSpatii();
+
+        const caracter = textJSON[pozitie];
+
+        if (caracter === "{") {
+            citesteObiect(cale);
+        }
+        else if (caracter === "[") {
+            citesteVector(cale);
+        }
+        else if (caracter === '"') {
+            citesteString();
+        }
+        else {
+            while (
+                pozitie < textJSON.length &&
+                !/[,}\]\s]/.test(textJSON[pozitie])
+            ) {
+                pozitie++;
+            }
+        }
+    }
+
+    citesteValoare("$");
+
+    return duplicate;
+}
+
 function verificaDateErori() {
 
     const caleFisierErori = path.join(__dirname, "erori.json");
@@ -25,17 +158,31 @@ function verificaDateErori() {
         process.exit(1);
     }
 
-    let dateErori;
+let continutFisier;
+let dateErori;
 
-    try {
-        const continutFisier = fs.readFileSync(caleFisierErori, "utf8");
-        dateErori = JSON.parse(continutFisier);
-    }
-    catch (eroare) {
-        console.error("[ERORI] Fisierul erori.json nu contine JSON valid.");
-        console.error("[ERORI] Detalii:", eroare.message);
-        process.exit(1);
-    }
+try {
+    continutFisier = fs.readFileSync(caleFisierErori, "utf8");
+    dateErori = JSON.parse(continutFisier);
+}
+catch (eroare) {
+    console.error("[ERORI] Fisierul erori.json nu contine JSON valid.");
+    console.error("[ERORI] Detalii:", eroare.message);
+    process.exit(1);
+}
+
+const proprietatiDuplicate = verificaProprietatiDuplicate(continutFisier);
+
+if (proprietatiDuplicate.length > 0) {
+
+    console.error("[ERORI] Au fost detectate proprietati duplicate:");
+
+    proprietatiDuplicate.forEach((cale) => {
+        console.error(`- Proprietate duplicata: ${cale}`);
+    });
+
+    process.exit(1);
+}
 
     let probleme = [];
 
