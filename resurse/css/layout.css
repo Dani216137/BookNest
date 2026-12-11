@@ -137,3 +137,46 @@
         min-width: 0;
     }
 }
+
+/* Linkuri vizitate */
+main a:visited {
+    color: var(--culoare-accent);
+}
+
+main a[href^="http"]::before {
+    content: "⮳";
+    display: inline-block;
+    font-size: 1.5em;
+    margin-right: 0.25em;
+    color: var(--culoare-accent);
+    transition: color 0.3s ease;
+}
+
+main a[href^="http"]:hover::before {
+    color: var(--culoare-principala);
+}
+
+main a {
+    background-image: radial-gradient(
+        circle,
+        var(--culoare-accent) 0%,
+        var(--culoare-accent) 40%,
+        transparent 80%,
+        transparent 100%
+    );
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0% 0%;
+
+    transition: background-size 0.4s ease;
+}
+
+main a:hover {
+    background-size: 100% 100%;
+}
+
+main a:active {
+    border: 2px solid var(--culoare-principala);
+    border-radius: 0.25rem;
+}
