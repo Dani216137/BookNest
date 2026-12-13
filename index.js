@@ -148,6 +148,63 @@ function verificaProprietatiDuplicate(textJSON) {
     return duplicate;
 }
 
+
+function verificaIdentificatoriDuplicati(infoErori) {
+
+    const eroriDupaIdentificator = new Map();
+
+    infoErori.forEach((eroare) => {
+
+        if (
+            eroare === null ||
+            typeof eroare !== "object" ||
+            Array.isArray(eroare)
+        ) {
+            return;
+        }
+
+        const identificator = eroare.identificator;
+
+        if (identificator === undefined || identificator === null) {
+            return;
+        }
+
+        if (!eroriDupaIdentificator.has(identificator)) {
+            eroriDupaIdentificator.set(identificator, []);
+        }
+
+        eroriDupaIdentificator.get(identificator).push(eroare);
+    });
+
+    let duplicateGasite = false;
+
+    for (const [identificator, erori] of eroriDupaIdentificator) {
+
+        if (erori.length > 1) {
+
+            duplicateGasite = true;
+
+            console.error(
+                `[ERORI] Identificatorul ${identificator} este folosit de ${erori.length} erori:`
+            );
+
+            erori.forEach((eroare, index) => {
+
+                const detaliiEroare = Object.fromEntries(
+                    Object.entries(eroare).filter(
+                        ([proprietate]) => proprietate !== "identificator"
+                    )
+                );
+
+                console.error(`Eroarea ${index + 1}:`);
+                console.error(JSON.stringify(detaliiEroare, null, 2));
+            });
+        }
+    }
+
+    return !duplicateGasite;
+}
+
 function verificaDateErori() {
 
     const caleFisierErori = path.join(__dirname, "erori.json");
@@ -214,7 +271,6 @@ if (proprietatiDuplicate.length > 0) {
     if (!Array.isArray(dateErori.info_erori)) {
         probleme.push('Proprietatea "info_erori" trebuie sa fie un vector.');
     }
-
     if (
         typeof dateErori.cale_baza !== "string" ||
         dateErori.cale_baza.trim() === ""
@@ -234,7 +290,10 @@ if (proprietatiDuplicate.length > 0) {
         probleme.forEach(problema => console.error("[ERORI]", problema));
         process.exit(1);
     }
-
+    if (!verificaIdentificatoriDuplicati(dateErori.info_erori)) {
+    console.error("[ERORI] Fiecare eroare trebuie sa aiba un identificator unic.");
+    process.exit(1);
+    }
     const proprietatiDefault = ["titlu", "text", "imagine"];
 
     proprietatiDefault.forEach((proprietate) => {
