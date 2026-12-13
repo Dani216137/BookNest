@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+    <rect width="800" height="500" rx="25" fill="#f4f1ea"></rect>
+    <rect x="280" y="100" width="240" height="190" rx="15" fill="#315c45"></rect>
+    <path d="M310 140 H490 M310 180 H490 M310 220 H440" stroke="#ffffff" stroke-width="12" stroke-linecap="round"></path>
+    <path d="M530 170 L600 170 L600 240" fill="none" stroke="#c94c55" stroke-width="18" stroke-linecap="round"></path>
+    <path d="M565 225 L600 260 L635 225" fill="none" stroke="#c94c55" stroke-width="18" stroke-linecap="round"></path>
+    <rect x="260" y="330" width="280" height="75" rx="18" fill="#c94c55"></rect>
+    <text x="400" y="382" font-size="48" font-weight="bold" text-anchor="middle" fill="white">410</text>
+    <text x="400" y="460" font-size="24" text-anchor="middle" fill="#315c45">Resursa a fost retrasa definitiv</text>
+</svg>

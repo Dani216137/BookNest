@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+    <rect width="800" height="500" rx="25" fill="#f4f1ea"></rect>
+    <circle cx="400" cy="210" r="115" fill="#f7d8d8"></circle>
+    <circle cx="400" cy="210" r="85" fill="none" stroke="#315c45" stroke-width="14"></circle>
+    <path d="M350 160 L450 260 M450 160 L350 260" stroke="#c94c55" stroke-width="20" stroke-linecap="round"></path>
+    <rect x="260" y="350" width="280" height="75" rx="18" fill="#315c45"></rect>
+    <text x="400" y="402" font-size="48" font-weight="bold" text-anchor="middle" fill="white">405</text>
+    <text x="400" y="465" font-size="24" text-anchor="middle" fill="#315c45">Metoda HTTP nu este permisa</text>
+</svg>

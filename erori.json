@@ -28,6 +28,20 @@
             "titlu": "Pagina nu a fost gasita",
             "text": "Ne pare rau, pagina pe care o cauti nu exista sau a fost mutata.",
             "imagine": "eroare-404.png"
+        },
+        {
+            "identificator": 405,
+            "status": true,
+            "titlu": "Metoda nu este permisa",
+            "text": "Metoda HTTP utilizata nu este permisa pentru aceasta pagina. Foloseste metoda GET.",
+            "imagine": "eroare-405.svg"
+        },
+        {
+            "identificator": 410,
+            "status": true,
+            "titlu": "Resursa nu mai este disponibila",
+            "text": "Aceasta editie a catalogului BookNest a fost retrasa definitiv si nu mai este disponibila.",
+            "imagine": "eroare-410.svg"
         }
     ]
 }

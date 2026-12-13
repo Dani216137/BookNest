@@ -518,6 +518,22 @@ app.get("/favicon.ico", (req, res) => {
     res.sendFile(path.join(__dirname, "resurse", "ico", "favicon.ico"));
 });
 
+// Bonus D - Eroare 405: metoda HTTP nu este permisa
+app.all("/despre-noi", (req, res, next) => {
+
+    if (req.method === "GET" || req.method === "HEAD") {
+        return next();
+    }
+
+    res.set("Allow", "GET, HEAD");
+    afisareEroare(res, 405);
+});
+
+// Bonus D - Eroare 410: catalog retras definitiv
+app.get("/catalog/editie-2025", (req, res) => {
+    afisareEroare(res, 410);
+});
+
 app.get("/*", (req, res) => {
     const numePagina = req.params[0];
     res.render(`pagini/${numePagina}`, function(eroare, rezultatRandare) {
