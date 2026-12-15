@@ -1,0 +1,58 @@
+<section class="galerie-booknest" id="galerie">
+    <h2>Galeria BookNest</h2>
+    <p>Descopera universul cartilor prin galeria noastra foto.</p>
+
+    <% if (imaginiGalerie && imaginiGalerie.length > 0) { %>
+
+        <div class="galerie-grid">
+
+            <% imaginiGalerie.forEach((imagine) => { %>
+
+                <figure class="galerie-item">
+                    <picture>
+                        <source
+                            media="(max-width: 600px)"
+                            srcset="<%= imagine.cale_mic %>">
+
+                        <source
+                            media="(max-width: 900px)"
+                            srcset="<%= imagine.cale_mediu %>">
+
+                        <img
+                            src="<%= imagine.cale_mare %>"
+                            alt="<%= imagine.alt || imagine.titlu %>"
+                            title="<%= imagine.descriere %>"
+                            loading="lazy">
+                    </picture>
+
+                    <figcaption><%= imagine.descriere %></figcaption>
+
+                    <% if (imagine.atribuire) { %>
+                        <details class="galerie-atribuire">
+                            <summary>Detalii fotografie</summary>
+                            <p>Autor: <%= imagine.atribuire.autor %></p>
+                            <p>Licenta: <%= imagine.atribuire.licenta %></p>
+
+                            <% if (imagine.atribuire.sursa) { %>
+                                <a href="<%= imagine.atribuire.sursa %>"
+                                   target="_blank"
+                                   rel="noopener noreferrer">Sursa fotografiei</a>
+                            <% } %>
+
+                            <% if (imagine.atribuire.url_licenta) { %>
+                                <a href="<%= imagine.atribuire.url_licenta %>"
+                                   target="_blank"
+                                   rel="noopener noreferrer">Licenta</a>
+                            <% } %>
+                        </details>
+                    <% } %>
+                </figure>
+
+            <% }); %>
+
+        </div>
+
+    <% } else { %>
+        <p>Nu exista imagini disponibile pentru acest sfert de ora.</p>
+    <% } %>
+</section>

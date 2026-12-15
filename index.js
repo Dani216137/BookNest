@@ -1,6 +1,6 @@
 const express = require("express");
-
 const path = require("path");
+const sharp = require("sharp");
 
 console.log("Directorul fisierului (__dirname):", __dirname);
 console.log("Calea fisierului (__filename):", __filename);
@@ -507,11 +507,122 @@ app.use("/resurse", (req, res, next) => {
 });
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
+//  Generarea variantelor pentru galeria foto
+async function genereazaImaginiGalerie() {
 
-app.get(["/", "/index", "/home"], (req, res) => {
-    res.render("pagini/index", {
-        ipUtilizator: req.ip.replace(/^::ffff:/, "")
-    });
+    const caleJson = path.join(__dirname, "galerie.json");
+
+    const dateGalerie = JSON.parse(
+        fs.readFileSync(caleJson, "utf8")
+    );
+
+    const caleBaza = path.join(__dirname, dateGalerie.cale_galerie);
+
+    const dimensiuni = [
+        { folder: "mare", latime: 480, inaltime: 320 },
+        { folder: "mediu", latime: 320, inaltime: 213 },
+        { folder: "mic", latime: 200, inaltime: 133 }
+    ];
+
+    const minutCurent = new Date().getMinutes();
+    const sfertOraCurent = Math.floor(minutCurent / 15) + 1;
+
+    // Selectam imaginile pentru sfertul de ora curent
+    const imaginiSelectate = dateGalerie.imagini
+        .filter(imagine => Number(imagine.sfert_ora) === sfertOraCurent)
+        .slice(0, 10);
+
+    const imaginiRezultat = [];
+
+    for (const imagine of imaginiSelectate) {
+
+        const caleOriginala = path.resolve(caleBaza, imagine.cale_imagine);
+
+        if (!caleOriginala.startsWith(caleBaza + path.sep)) {
+            throw new Error("Cale invalida pentru imaginea: " + imagine.cale_imagine);
+        }
+
+        if (!fs.existsSync(caleOriginala)) {
+            throw new Error("Imagine inexistenta: " + caleOriginala);
+        }
+
+        const numeImagine = path.parse(imagine.cale_imagine).name;
+
+        const varianteURL = {};
+
+        for (const dim of dimensiuni) {
+
+            const director = path.join(caleBaza, dim.folder);
+
+            // Cream directorul daca nu exista
+            fs.mkdirSync(director, { recursive: true });
+
+            const fisierRezultat = path.join(
+                director,
+                numeImagine + ".jpg"
+            );
+
+            // Generam imaginea numai daca nu exista deja
+            if (!fs.existsSync(fisierRezultat)) {
+
+                await sharp(caleOriginala)
+                    .resize(dim.latime, dim.inaltime, {
+                        fit: "cover",
+                        position: "centre"
+                    })
+                    .jpeg({ quality: 85 })
+                    .toFile(fisierRezultat);
+
+                console.log(`[GALERIE] Generata: ${dim.folder}/${numeImagine}.jpg`);
+            }
+
+            varianteURL["cale_" + dim.folder] =
+                "/" + dateGalerie.cale_galerie + "/" +
+                dim.folder + "/" + numeImagine + ".jpg";
+        }
+
+        imaginiRezultat.push({
+            ...imagine,
+            ...varianteURL
+        });
+    }
+
+    console.log(`[GALERIE] Sfertul ${sfertOraCurent}: ${imaginiRezultat.length} imagini selectate.`);
+
+    return imaginiRezultat;
+}
+
+app.get(["/", "/index", "/home"], async (req, res) => {
+
+    try {
+        const imaginiGalerie = await genereazaImaginiGalerie();
+
+        res.render("pagini/index", {
+            ipUtilizator: req.ip.replace(/^::ffff:/, ""),
+            imaginiGalerie: imaginiGalerie
+        });
+
+    }
+    catch (eroare) {
+        console.error("[GALERIE] Eroare la pregatirea galeriei:", eroare);
+        afisareEroare(res);
+    }
+});
+
+// Pagina dedicata galeriei
+app.get("/galerie", async (req, res) => {
+
+    try {
+        const imaginiGalerie = await genereazaImaginiGalerie();
+
+        res.render("pagini/galerie", {
+            imaginiGalerie: imaginiGalerie
+        });
+
+    } catch (eroare) {
+        console.error("[GALERIE] Eroare:", eroare);
+        afisareEroare(res);
+    }
 });
 
 app.get("/favicon.ico", (req, res) => {

@@ -180,3 +180,157 @@ main a:active {
     border: 2px solid var(--culoare-principala);
     border-radius: 0.25rem;
 }
+
+/* Etapa 5 - Galeria BookNest */
+
+.galerie-booknest {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin: 2rem 0;
+    padding: 1.5rem;
+
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+
+    border: 1px solid var(--culoare-accent);
+    border-radius: 12px;
+    box-shadow: 0 3px 8px var(--culoare-accent);
+}
+
+.galerie-booknest h2 {
+    color: var(--culoare-principala);
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+.galerie-booknest > p {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.galerie-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 320px)
+    );
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0.5rem;
+}
+
+.galerie-item {
+    min-width: 0;
+    margin: 0;
+    padding: 0.75rem;
+
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-accent);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px var(--culoare-accent);
+
+    position: relative;
+}
+
+.galerie-item picture {
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.galerie-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    object-fit: cover;
+
+    border: 0 solid var(--culoare-accent);
+    border-radius: 6px;
+
+    transition:
+        transform 1s ease,
+        border-width 1s ease;
+}
+
+
+
+.galerie-item:hover img {
+    transform: scale(1.25) rotate(-10deg);
+    border-width: 4px;
+}
+
+.galerie-item figcaption {
+    margin-top: 0.8rem;
+    color: var(--culoare-text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.galerie-atribuire {
+    margin-top: 0.75rem;
+    padding: 0.6rem;
+
+    background-color: var(--culoare-fundal);
+    border-left: 3px solid var(--culoare-principala);
+    border-radius: 4px;
+}
+
+.galerie-atribuire summary {
+    color: var(--culoare-principala);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.galerie-atribuire p {
+    margin: 0.5rem 0;
+}
+
+.galerie-atribuire a {
+    display: inline-block;
+    margin-right: 0.75rem;
+    color: var(--culoare-accent);
+}
+/*Galeriee
+/* Ecrane medii */
+
+@media screen and (max-width: 900px) {
+    .galerie-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 280px), 340px)
+        );
+        justify-content: center;
+        gap: 1rem;
+    }
+}
+
+/* Ecrane mici */
+
+@media screen and (max-width: 600px) {
+    .galerie-booknest {
+        padding: 1rem;
+    }
+
+    .galerie-grid {
+        grid-template-columns: minmax(0, 420px);
+        justify-content: center;
+    }
+}
+/* Indexarea fotografiilor cu cifre romane */
+
+.galerie-grid {
+    counter-reset: index-galerie;
+}
+
+.galerie-item {
+    counter-increment: index-galerie;
+}
+
+.galerie-item figcaption::before {
+    content: counter(index-galerie, upper-roman) ". ";
+    color: var(--culoare-principala);
+    font-size: 1.4rem;
+    font-weight: bold;
+}

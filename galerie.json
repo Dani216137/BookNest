@@ -1,0 +1,125 @@
+{
+    "cale_galerie": "resurse/images/galerie",
+    "imagini": [
+        {
+            "cale_imagine": "reading-library.jpg",
+            "titlu": "Lectura printre rafturi",
+            "descriere": "O cititoare descopera o carte intr-o biblioteca.",
+            "alt": "Persoana citind o carte intre rafturile unei biblioteci",
+            "sfert_ora": "1",
+            "atribuire": {
+                "autor": "Tulane Public Relations",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Girl_in_the_Library_(3638661587).jpg",
+                "licenta": "CC BY 2.0",
+                "url_licenta": "https://creativecommons.org/licenses/by/2.0/",
+                "modificari": "Redimensionare si decupare."
+            }
+        },
+        {
+            "cale_imagine": "reading-room.jpg",
+            "titlu": "Spatiu pentru lectura",
+            "descriere": "Rafturi cu volume si spatiu de studiu intr-o biblioteca.",
+            "alt": "Rafturi de carti si mese de studiu intr-o biblioteca",
+            "sfert_ora": "2",
+            "atribuire": {
+                "autor": "Raysonho @ Open Grid Scheduler / Grid Engine",
+                "sursa": "https://commons.wikimedia.org/wiki/File:LibraryReadingRoom4.jpg",
+                "licenta": "CC0 1.0",
+                "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+        },
+        {
+            "cale_imagine": "thoughtful-shelf.jpg",
+            "titlu": "Raftul cu povesti",
+            "descriere": "O colectie variata de carti asezate pe un raft.",
+            "alt": "Colectie de carti asezate pe un raft de biblioteca",
+            "sfert_ora": "3",
+            "atribuire": {
+                "autor": "Libasstref",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Thoughtful_Shelf.jpg",
+                "licenta": "CC BY 4.0",
+                "url_licenta": "https://creativecommons.org/licenses/by/4.0/",
+                "modificari": "Redimensionare si decupare."
+            }
+        },
+        {
+            "cale_imagine": "library-bookshelf.jpg",
+            "titlu": "Carti pentru fiecare cititor",
+            "descriere": "Rafturi cu volume din domenii si categorii diferite.",
+            "alt": "Rafturi de biblioteca pline cu volume",
+            "sfert_ora": "4",
+            "atribuire": {
+                "autor": "Mshuang2",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Library_bookshelf.jpg",
+                "licenta": "CC0 1.0",
+                "url_licenta": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+        },
+        {
+            "cale_imagine": "bookshelves-public-domain.jpg",
+            "titlu": "Biblioteca pentru copii",
+            "descriere": "O colectie de carti asezate pe rafturile unei biblioteci.",
+            "alt": "Rafturi cu carti in biblioteca",
+            "sfert_ora": "1",
+            "atribuire": {
+                "autor": "Westcott Phillip, U.S. Fish and Wildlife Service",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Bookshelves_with_books_in_library.jpg",
+                "licenta": "Domeniul public"
+            }
+        },
+        {
+            "cale_imagine": "bookshelves-library.jpg",
+            "titlu": "Rafturi intr-o biblioteca moderna",
+            "descriere": "Rafturi cu volume si cititori intr-o biblioteca.",
+            "alt": "Rafturi de carti intr-o biblioteca moderna",
+            "sfert_ora": "2",
+            "atribuire": {
+                "autor": "Kavitha G. Kana",
+                "sursa": "https://commons.wikimedia.org/wiki/File:Book_shelves_in_Library.jpg",
+                "licenta": "CC BY-SA 4.0",
+                "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "modificari": "Redimensionare si decupare."
+            }
+            },
+            {
+                "cale_imagine": "reading-room-wiener.jpg",
+                "titlu": "Sala de lectura",
+                "descriere": "Rafturi cu carti in sala de lectura Wiener Library.",
+                "alt": "Rafturi cu carti intr-o sala de lectura",
+                "sfert_ora": "2",
+                "atribuire": {
+                    "autor": "WienerLibraryWIR",
+                    "sursa": "https://commons.wikimedia.org/wiki/File:Book_shelves_in_the_reading_room.jpg",
+                    "licenta": "CC BY-SA 4.0",
+                    "url_licenta": "https://creativecommons.org/licenses/by-sa/4.0/"
+                }
+            },
+            {
+                "cale_imagine": "library-study-space.jpg",
+                "titlu": "Colt de studiu",
+                "descriere": "Mese si scaune intr-un spatiu linistit de lectura.",
+                "alt": "Mese si scaune intr-o biblioteca luminata natural",
+                "sfert_ora": "3",
+                "atribuire": {
+                    "autor": "Shixart1985",
+                    "sursa": "https://commons.wikimedia.org/wiki/File:Library_interior_with_wooden_tables_and_chairs_in_a_reading_space.jpg",
+                    "licenta": "CC BY 2.0",
+                    "url_licenta": "https://creativecommons.org/licenses/by/2.0/",
+                    "modificari": "Redimensionare si decupare."
+                }
+            },
+            {
+                "cale_imagine": "library-historic-interior.jpg",
+                "titlu": "Arhitectura bibliotecilor de altadata",
+                "descriere": "Interior istoric surprins intr-o fotografie din colectia National Photo Company.",
+                "alt": "Interior istoric cu arcade si coloane",
+                "sfert_ora": "4",
+                "atribuire": {
+                    "autor": "National Photo Company Collection",
+                    "sursa": "https://commons.wikimedia.org/wiki/File:Interior_Library_LCCN2016821070.jpg",
+                    "licenta": "Domeniul public",
+                    "url_licenta": "https://creativecommons.org/publicdomain/mark/1.0/"
+                }
+            }
+    ]
+}
