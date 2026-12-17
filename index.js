@@ -47,6 +47,44 @@ function compileazaScss(caleScss, caleCss) {
         fs.mkdirSync(path.dirname(caleCssFinala), {
             recursive: true
         });
+if (fs.existsSync(caleCssFinala)) {
+    const caleRelativa = path.relative(
+        obGlobal.folderCss,
+        caleCssFinala
+    );
+
+    const esteInAfaraFolderCss =
+        caleRelativa === ".." ||
+        caleRelativa.startsWith(".." + path.sep) ||
+        path.isAbsolute(caleRelativa);
+
+    const caleBackup = path.join(
+        __dirname,
+        "backup",
+        "resurse",
+        "css",
+        esteInAfaraFolderCss
+            ? path.basename(caleCssFinala)
+            : caleRelativa
+    );
+
+    try {
+        fs.mkdirSync(path.dirname(caleBackup), {
+            recursive: true
+        });
+        fs.copyFileSync(caleCssFinala, caleBackup);
+
+        console.log(`[SCSS] Backup creat: ${caleBackup}`);
+
+    }
+    catch (eroareBackup) {
+        console.error(
+            `[SCSS] Eroare la copierea in backup: ${eroareBackup.message}`
+        );
+
+        return null;
+    }
+}
         const rezultat = sass.compile(caleScssFinala);
         fs.writeFileSync(caleCssFinala, rezultat.css, "utf8");
         console.log(`[SCSS] Compilare reusita: ${caleCssFinala}`);
@@ -720,6 +758,9 @@ for (const numeFolder of vect_foldere) {
         console.log(`Folderul exista deja: ${numeFolder}`);
     }
 }
+
+compileazaScss("print.scss", "test-compile.css");
+compileazaScss("print.scss", "test-compile.css");
 
 app.listen(PORT, () => {
     console.log(`Functioneaza`);
