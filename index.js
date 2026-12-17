@@ -12,7 +12,9 @@ const app = express();
 const fs = require("fs");
 
 let obGlobal = {
-    obErori: null
+    obErori: null,
+    folderScss: path.join(__dirname, "resurse", "scss"),
+    folderCss: path.join(__dirname, "resurse", "css")
 };
 
 
