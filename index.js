@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("path");
 const sharp = require("sharp");
+const sass = require("sass");
 
 console.log("Directorul fisierului (__dirname):", __dirname);
 console.log("Calea fisierului (__filename):", __filename);
@@ -17,6 +18,45 @@ let obGlobal = {
     folderCss: path.join(__dirname, "resurse", "css")
 };
 
+
+function compileazaScss(caleScss, caleCss) {
+
+    try {
+        const caleScssFinala = path.isAbsolute(caleScss)
+            ? path.normalize(caleScss)
+            : path.resolve(obGlobal.folderScss, caleScss);
+
+
+        let caleCssFinala;
+        if (caleCss === undefined || caleCss === null || caleCss.trim() === "") {
+
+            const numeCss =
+                path.basename(caleScssFinala, path.extname(caleScssFinala)) + ".css";
+
+            caleCssFinala = path.join(obGlobal.folderCss, numeCss);
+        }
+        else {
+
+            caleCssFinala = path.isAbsolute(caleCss)
+                ? path.normalize(caleCss)
+                : path.resolve(obGlobal.folderCss, caleCss);
+        }
+        if (!fs.existsSync(caleScssFinala)) {
+            throw new Error(`Fisierul SCSS nu exista: ${caleScssFinala}`);
+        }
+        fs.mkdirSync(path.dirname(caleCssFinala), {
+            recursive: true
+        });
+        const rezultat = sass.compile(caleScssFinala);
+        fs.writeFileSync(caleCssFinala, rezultat.css, "utf8");
+        console.log(`[SCSS] Compilare reusita: ${caleCssFinala}`);
+        return caleCssFinala;
+    }
+    catch (eroare) {
+        console.error("[SCSS] Eroare la compilare:", eroare.message);
+        return null;
+    }
+}
 
 function verificaProprietatiDuplicate(textJSON) {
 
