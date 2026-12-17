@@ -96,6 +96,24 @@ if (fs.existsSync(caleCssFinala)) {
     }
 }
 
+function compileazaToateScss() {
+
+    const fisiereScss = fs.readdirSync(obGlobal.folderScss, {
+        withFileTypes: true
+    });
+    let numarCompilate = 0;
+    for (const fisier of fisiereScss) {
+        if (fisier.isFile() && path.extname(fisier.name) === ".scss") {
+            console.log(`[SCSS] Compilare initiala: ${fisier.name}`);
+            const rezultat = compileazaScss(fisier.name);
+            if (rezultat !== null) {
+                numarCompilate++;
+            }
+        }
+    }
+    console.log(`[SCSS] Compilare initiala terminata: ${numarCompilate} fisiere.`);
+}
+
 function verificaProprietatiDuplicate(textJSON) {
 
     const duplicate = [];
@@ -759,9 +777,8 @@ for (const numeFolder of vect_foldere) {
     }
 }
 
-compileazaScss("print.scss", "test-compile.css");
-compileazaScss("print.scss", "test-compile.css");
 
+compileazaToateScss();
 app.listen(PORT, () => {
     console.log(`Functioneaza`);
 });
