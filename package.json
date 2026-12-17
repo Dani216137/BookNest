@@ -7,6 +7,7 @@
   "description": "Librarie online",
   "main": "index.js",
   "dependencies": {
+    "bootstrap": "^5.3.9",
     "chokidar": "^5.0.0",
     "detect-libc": "^2.1.2",
     "ejs": "^7.0.2",

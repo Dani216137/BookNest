@@ -1,0 +1,80 @@
+// Importam functiile Bootstrap
+@import "../../node_modules/bootstrap/scss/functions";
+
+// Culori BookNest
+$primary: #315C45;
+$secondary: #806447;
+$success: #034618;
+$body-bg: #F4F1EA;
+$body-color: #252A24;
+
+// Font implicit
+$font-family-base: "Lora", serif;
+
+// Dimensiuni border
+$border-radius: 0.75rem;
+$border-radius-sm: 0.4rem;
+$border-radius-lg: 1rem;
+
+// Dimensiuni heading-uri
+$h1-font-size: 2.5rem;
+$h2-font-size: 2rem;
+$h3-font-size: 1.5rem;
+$h4-font-size: 1.25rem;
+
+// Breakpoint-uri personalizate
+$grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 800px,
+    lg: 1100px,
+    xl: 1300px,
+    xxl: 1500px
+);
+
+// Variabila suplimentara
+$spacer: 1.1rem;
+
+// Importam Bootstrap cu variabilele personalizate
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+// TEMA 1 - BookNest Light
+:root,
+[data-bs-theme="light"] {
+    color-scheme: light;
+
+    --bs-body-bg: #F4F1EA;
+    --bs-body-color: #252A24;
+
+    --bs-primary: #315C45;
+    --bs-primary-rgb: 49, 92, 69;
+
+    --bs-secondary: #806447;
+    --bs-secondary-rgb: 128, 100, 71;
+
+    --bs-border-color: #806447;
+    --bs-tertiary-bg: #EBE8DF;
+
+    --bs-link-color: #315C45;
+    --bs-link-hover-color: #034618;
+}
+
+// TEMA 2 - BookNest Dark
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+
+    --bs-body-bg: #182B21;
+    --bs-body-color: #F4F1EA;
+
+    --bs-primary: #8FB99A;
+    --bs-primary-rgb: 143, 185, 154;
+
+    --bs-secondary: #C0A27D;
+    --bs-secondary-rgb: 192, 162, 125;
+
+    --bs-border-color: #58715F;
+    --bs-tertiary-bg: #263D30;
+
+    --bs-link-color: #A6D2B1;
+    --bs-link-hover-color: #C5E5CD;
+}

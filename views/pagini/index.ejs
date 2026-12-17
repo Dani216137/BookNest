@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" data-bs-theme="light">
 
 <head>
     <%- include("../fragmente/head")%>
@@ -433,6 +433,77 @@
             </map>
         </section>
         </div>
+        <section id="bootstrap-demo" class="container-fluid my-4">
+
+            <h2 class="text-center mb-4">
+                Personalizare Bootstrap BookNest
+            </h2>
+
+            <div class="row g-4 justify-content-center">
+
+                <!-- Tema Light -->
+                <div class="col-12 col-md-6">
+
+                    <div class="card h-100" data-bs-theme="light">
+
+                        <div class="card-body">
+
+                            <span class="badge text-bg-primary mb-3">
+                                Tema Light
+                            </span>
+
+                            <h3 class="card-title">
+                                BookNest - Clasic
+                            </h3>
+
+                            <p class="card-text">
+                                O tema luminoasa, cu fundal crem,
+                                verde BookNest si accente maro.
+                            </p>
+
+                            <a href="/galerie" class="btn btn-primary">
+                                Exploreaza galeria
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Tema Dark -->
+                <div class="col-12 col-md-6">
+
+                    <div class="card h-100" data-bs-theme="dark">
+
+                        <div class="card-body">
+
+                            <span class="badge text-bg-primary mb-3">
+                                Tema Dark
+                            </span>
+
+                            <h3 class="card-title">
+                                BookNest - Nocturn
+                            </h3>
+
+                            <p class="card-text">
+                                O tema inchisa, cu fundal verde
+                                inchis si text deschis.
+                            </p>
+
+                            <a href="/galerie" class="btn btn-primary">
+                                Exploreaza galeria
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
         <%- include("../fragmente/galerie", { imaginiGalerie: imaginiGalerie }) %>
     </main>
 
