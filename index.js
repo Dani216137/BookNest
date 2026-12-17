@@ -114,6 +114,43 @@ function compileazaToateScss() {
     console.log(`[SCSS] Compilare initiala terminata: ${numarCompilate} fisiere.`);
 }
 
+function urmaresteModificariScss() {
+    try {
+        fs.watch(obGlobal.folderScss, (eveniment, numeFisier) => {
+            if (!numeFisier) {
+                return;
+            }
+            const nume = numeFisier.toString();
+            if (path.extname(nume).toLowerCase() !== ".scss") {
+                return;
+            }
+            const caleFisier = path.join(
+                obGlobal.folderScss,
+                nume
+            );
+            if (!fs.existsSync(caleFisier)) {
+                return;
+            }
+            if (!fs.statSync(caleFisier).isFile()) {
+                return;
+            }
+            console.log(
+                `[SCSS] Eveniment ${eveniment}: ${nume}`
+            );
+            compileazaScss(nume);
+
+        });
+        console.log("[SCSS] Monitorizarea fisierelor a pornit.");
+
+    }
+    catch (eroare) {
+        console.error(
+            "[SCSS] Eroare la monitorizarea folderului:",
+            eroare.message
+        );
+    }
+}
+
 function verificaProprietatiDuplicate(textJSON) {
 
     const duplicate = [];
@@ -779,6 +816,7 @@ for (const numeFolder of vect_foldere) {
 
 
 compileazaToateScss();
+urmaresteModificariScss();
 app.listen(PORT, () => {
     console.log(`Functioneaza`);
 });
