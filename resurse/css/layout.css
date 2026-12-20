@@ -356,3 +356,247 @@ main a:active {
 #bootstrap-demo .btn-primary:focus {
     color: #fff;
 }
+
+/* Efect CSS - Text pe coloane */
+
+#intrebari-frecvente {
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--culoare-accent);
+}
+
+#intrebari-frecvente h2 {
+    column-span: all;
+}
+
+#intrebari-frecvente details {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+}
+
+/* Ecrane medii si mici */
+@media screen and (max-width: 900px) {
+    #intrebari-frecvente {
+        column-count: 1;
+        column-rule: none;
+    }
+}
+
+/* Efect CSS - Personalizare selectie text */
+
+::selection {
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+}
+
+/* Efect CSS - Text animat orizontal */
+
+.mesaj-animat {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.8rem 0;
+
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+
+    border-radius: 8px;
+}
+
+.mesaj-animat span {
+    display: inline-block;
+    white-space: nowrap;
+    animation: plimbare-text 18s linear infinite;
+}
+
+@keyframes plimbare-text {
+    from {
+        transform: translateX(100vw);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mesaj-animat span {
+        animation: none;
+        white-space: normal;
+    }
+}
+
+/* Efect CSS - Fundal fix cu schimbare animata */
+
+.fundal-animat {
+    grid-column: 1 / -1;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+}
+
+.fundal-animat::before,
+.fundal-animat::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Prima imagine */
+.fundal-animat::before {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("/resurse/images/carte-desktop.jpg");
+
+    animation: fundal-principal 12s infinite;
+}
+
+/* A doua imagine */
+.fundal-animat::after {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("/resurse/images/booknest-poster.jpg");
+
+    animation: fundal-secundar 12s infinite;
+}
+
+.continut-fundal {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem;
+}
+
+@keyframes fundal-principal {
+    0%, 45% {
+        opacity: 1;
+    }
+
+    50%, 95% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fundal-secundar {
+    0%, 45% {
+        opacity: 0;
+    }
+
+    50%, 95% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fundal-animat::before,
+    .fundal-animat::after {
+        animation: none;
+    }
+
+    .fundal-animat::after {
+        display: none;
+    }
+}
+
+/* Efect CSS - Tabel responsive */
+
+.tabel-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.tabel-responsive table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+@media screen and (max-width: 600px) {
+    .tabel-responsive {
+        overflow-x: auto;
+    }
+}
+
+/* Efect CSS - Videoclip utilizat ca background */
+
+.video-background {
+    grid-column: 1 / -1;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    background-color: #182B21;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.video-background video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-background-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.video-background-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    max-width: 800px;
+}
+
+.video-background-content h2 {
+    color: #FFFFFF;
+}
+
+.video-background-content p {
+    color: #FFFFFF;
+}
+
+@media screen and (max-width: 600px) {
+    .video-background {
+        min-height: 240px;
+    }
+}

@@ -60,7 +60,7 @@
                 <i class="fa-solid fa-bookmark fa-bounce" aria-hidden="true"></i>
                 Carti recomandate
             </h2>
-            <div class="container-tabel">
+            <div class="container-tabel tabel-responsive">
                 <table>
                     <caption>O selectie de carti recomandate de BookNest</caption>
 
@@ -117,12 +117,14 @@
                         </tr>
                     </tbody>
 
-                    <tfoot>
-                        <tr>
-                            <td colspan="3">Total carti prezentate</td>
-                            <td>5</td>
-                        </tr>
-                    </tfoot>
+                <tfoot>
+                    <tr>
+                        <td>Total carti prezentate</td>
+                        <td></td>
+                        <td></td>
+                        <td>5</td>
+                    </tr>
+                </tfoot>
                 </table>
             </div>
         </section>
@@ -433,6 +435,25 @@
             </map>
         </section>
         </div>
+        <section class="video-background">
+
+            <video autoplay muted loop playsinline preload="auto"
+                poster="/resurse/images/booknest-poster.jpg"
+                aria-hidden="true">
+
+                <source src="/resurse/video/booknest.webm" type="video/webm">
+                <source src="/resurse/video/booknest.mp4" type="video/mp4">
+
+            </video>
+
+            <div class="video-background-overlay"></div>
+
+            <div class="video-background-content">
+                <h2>BookNest - Descopera lumea cartilor</h2>
+                <p>Fiecare pagina deschide o noua aventura.</p>
+            </div>
+
+        </section>
         <section id="bootstrap-demo" class="container-fluid my-4">
 
             <h2 class="text-center mb-4">
@@ -504,6 +525,18 @@
             </div>
 
         </section>
+        <section class="fundal-animat">
+            <div class="continut-fundal">
+                <h2>BookNest - Universul cartilor</h2>
+                <p>In fiecare carte descoperi o noua aventura.</p>
+            </div>
+        </section>
+        <div class="mesaj-animat">
+            <span>
+                BookNest - Fiecare pagina deschide o lume noua!
+                Descopera urmatoarea ta lectura!
+            </span>
+        </div>
         <%- include("../fragmente/galerie", { imaginiGalerie: imaginiGalerie }) %>
     </main>
 
